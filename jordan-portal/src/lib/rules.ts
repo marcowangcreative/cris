@@ -1,8 +1,25 @@
-/** Confirmed studio rules. Environment variables cannot lower these. */
+/**
+ * Deposit is one setting. Percent is a share of the agreed total.
+ * Flat is a fixed number of cents. The amount is not decided yet:
+ * 25% is the default; a flat $150–$200 is the other option on the table.
+ */
+export type DepositRule =
+  | { readonly mode: "percent"; readonly percent: number }
+  | { readonly mode: "flat"; readonly cents: number };
+
+/** Confirmed studio rules. Environment variables cannot lower the minimum. */
 export const RULES = {
   timezone: "America/Chicago",
-  transformationMinimumCents: 120_000,
-  depositCents: 60_000,
+  transformationMinimumCents: 70_000,
+  deposit: { mode: "percent", percent: 25 } as DepositRule,
+  /** Jordan replies within this many hours. */
+  responseHours: 24,
+  /** An offer of times expires after this many hours. */
+  offerExpiryHours: 24,
+  slotsOfferedMin: 2,
+  slotsOfferedMax: 3,
+  cancellationWindowHours: 72,
+  acceptingNote: "Currently accepting appointments for February",
   publicStartHour: 10,
   publicStartMinute: 0,
   weekdaysPerWeek: 3,
@@ -13,6 +30,22 @@ export const RULES = {
   externalDepositType: "stripe_reservation_deposit" as const,
   externalDepositLabel: "Stripe reservation deposit",
 } as const;
+
+export function depositForTotal(
+  totalCents: number,
+  rule: DepositRule = RULES.deposit,
+): number {
+  if (!Number.isInteger(totalCents) || totalCents < 0) {
+    throw new Error("A deposit needs a whole-cent total.");
+  }
+  if (rule.mode === "flat") return rule.cents;
+  return Math.round((totalCents * rule.percent) / 100);
+}
+
+/** Deposit on the published minimum, used when a total is not agreed yet. */
+export function minimumDepositCents(): number {
+  return depositForTotal(RULES.transformationMinimumCents);
+}
 
 export type AppConfig = {
   demoMode: boolean;

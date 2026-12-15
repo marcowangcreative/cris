@@ -240,6 +240,85 @@ export interface Consent {
   updated_at: string;
 }
 
+export type ApplicationService = "color" | "extensions" | "full_transformation";
+
+export type InvestmentBand =
+  | "700_1000"
+  | "1000_1500"
+  | "1500_2500"
+  | "2500_plus"
+  | "open";
+
+/** "Waitlist" is a later desk status, not the public name, until the book is 3+ weeks out. */
+export type ApplicationStatus =
+  | "new"
+  | "reviewing"
+  | "offered"
+  | "deposit_pending"
+  | "confirmed"
+  | "more_info"
+  | "waitlist"
+  | "referred"
+  | "declined";
+
+export type DeskAction = "offer" | "more_info" | "waitlist" | "refer" | "decline";
+
+export interface StudioApplication {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string;
+  service: ApplicationService;
+  current_hair: string;
+  availability: string;
+  investment: InvestmentBand;
+  hair_photo_name: string;
+  inspiration_photo_name: string;
+  status: ApplicationStatus;
+  last_message: string;
+  created_at: string;
+}
+
+export interface OfferSlot {
+  id: string;
+  starts_at: string;
+}
+
+export interface AppointmentOffer {
+  id: string;
+  application_id: string;
+  token: string;
+  recommendation: string;
+  price_low_cents: number;
+  price_high_cents: number;
+  duration_hours: number;
+  slots: OfferSlot[];
+  expires_at: string;
+  held_slot_id: string | null;
+  hold_expires_at: string | null;
+  status: "open" | "held" | "reserved" | "expired";
+  created_at: string;
+}
+
+export interface MessageTemplate {
+  action: DeskAction;
+  body: string;
+}
+
+export interface RebookLink {
+  id: string;
+  client_id: string;
+  token: string;
+}
+
+export interface StylistReferral {
+  id: string;
+  application_id: string;
+  stylist_name: string;
+  note: string;
+  created_at: string;
+}
+
 export interface Database {
   seed_version: number;
   clients: Client[];
@@ -259,6 +338,11 @@ export interface Database {
   tasks: Task[];
   project_notes: ProjectNote[];
   consents: Consent[];
+  applications: StudioApplication[];
+  offers: AppointmentOffer[];
+  message_templates: MessageTemplate[];
+  rebook_links: RebookLink[];
+  referrals: StylistReferral[];
 }
 
 export type Actor =

@@ -1,5 +1,5 @@
 import { DateTime } from "luxon";
-import { RULES } from "@/lib/rules";
+import { minimumDepositCents, RULES } from "@/lib/rules";
 import type { AvailabilityDay } from "./types";
 
 export const FAKE_CONFIRMATION =
@@ -36,7 +36,7 @@ export function summarizeSelection(date: string, time: string): BookingSummary {
     date,
     time,
     minimumCents: RULES.transformationMinimumCents,
-    depositCents: RULES.depositCents,
+    depositCents: minimumDepositCents(),
   };
 }
 

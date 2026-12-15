@@ -5,7 +5,7 @@ import { DateTime } from "luxon";
 import { buildHandoff, chooseOpenDate, type Handoff } from "@/lib/booking/handoff";
 import type { AvailabilityDay } from "@/lib/booking/types";
 import { formatUsd } from "@/lib/format";
-import { RULES } from "@/lib/rules";
+import { minimumDepositCents, RULES } from "@/lib/rules";
 
 const colors = { background: "f6f1ea", text: "2c211c", primary: "8c6a58" };
 
@@ -74,7 +74,7 @@ export function MaisonBooking({
           <h2>{when}</h2>
           <p>
             {formatTime(time)} Central. The minimum is {formatUsd(RULES.transformationMinimumCents)}.
-            The deposit is {formatUsd(RULES.depositCents)}, taken only in the confirmation step.
+            The deposit is {formatUsd(minimumDepositCents())}, taken only in the confirmation step.
           </p>
           {times.length > 1 ? (
             <div className="maison-times">

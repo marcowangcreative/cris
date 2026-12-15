@@ -1,6 +1,7 @@
 import { DateTime } from "luxon";
 import { newId } from "@/lib/ids";
-import { getConfig, RULES } from "@/lib/rules";
+import { formatUsd } from "@/lib/format";
+import { getConfig, minimumDepositCents, RULES } from "@/lib/rules";
 import type {
   Appointment,
   Client,
@@ -61,7 +62,7 @@ export function parseCalendlyWebhook(value: unknown): CalendlyWebhook | null {
   return value as CalendlyWebhook;
 }
 
-/** Calendly sends major units, so 600 is $600. */
+/** Calendly sends major units, so 175 is $175. */
 export function paymentAmountCents(
   payment: CalendlyPaymentPayload | null | undefined,
 ): number | null {
@@ -179,7 +180,7 @@ function handleCreated(
   const paid =
     payment?.successful === true &&
     providerOk &&
-    amount === RULES.depositCents;
+    amount === minimumDepositCents();
 
   let client: Client | undefined;
   let project: Project | undefined;
@@ -351,7 +352,7 @@ function handleCreated(
     duplicate: false,
     confirmed,
     message: confirmed
-      ? "Transformation confirmed with a single $600 deposit."
+      ? `Transformation confirmed with a single ${formatUsd(minimumDepositCents())} deposit.`
       : (error ?? "Booking was not confirmed."),
     integrationEventId: integration.id,
   };
@@ -367,8 +368,8 @@ function unpaidReason(
     return "Payment did not succeed. The booking is not confirmed.";
   }
   if (!providerOk) return "Payment provider is not Stripe. The booking is not confirmed.";
-  if (amount !== RULES.depositCents) {
-    return "Payment amount is not the $600 deposit. The booking is not confirmed.";
+  if (amount !== minimumDepositCents()) {
+    return `Payment amount is not the ${formatUsd(minimumDepositCents())} deposit. The booking is not confirmed.`;
   }
   return "Payment could not be verified. The booking is not confirmed.";
 }

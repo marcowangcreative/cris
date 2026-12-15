@@ -1,3 +1,4 @@
+import { minimumDepositCents } from "@/lib/rules";
 import type { CalendlyWebhook } from "./webhook";
 
 const PARKER_INVITEE =
@@ -38,7 +39,7 @@ export function paidTransformationPayload(
           ? {
               external_id: "pi_demo_parker_001",
               provider: "stripe",
-              amount: 600,
+              amount: minimumDepositCents() / 100,
               currency: "USD",
               successful: true,
             }

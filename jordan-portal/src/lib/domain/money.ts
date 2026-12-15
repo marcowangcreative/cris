@@ -66,7 +66,7 @@ export function assertTransformationPrice(cents: number): void {
     cents < RULES.transformationMinimumCents
   ) {
     throw new DomainError(
-      "A transformation total cannot be below the $1,200 minimum.",
+      "A transformation total cannot be below the $700 minimum.",
     );
   }
 }

@@ -1,10 +1,10 @@
 import { formatUsd } from "@/lib/format";
-import { RULES } from "@/lib/rules";
+import { minimumDepositCents, RULES } from "@/lib/rules";
 
 export function Catalogue({ weddings = true }: { weddings?: boolean }) {
   const rows = [
     ["No. 01", "Private transformation", formatUsd(RULES.transformationMinimumCents)],
-    ["No. 02", "Reservation deposit", formatUsd(RULES.depositCents)],
+    ["No. 02", "Reservation deposit", formatUsd(minimumDepositCents())],
     ["No. 03", "Weddings and bridal", "Inquire"],
   ];
   return (

@@ -4,7 +4,7 @@ import { MaisonFrame } from "@/components/maison/shell";
 import { loadAvailability } from "@/lib/booking/load";
 import { publicCopy } from "@/lib/content";
 import { formatUsd } from "@/lib/format";
-import { getConfig, RULES } from "@/lib/rules";
+import { getConfig, minimumDepositCents, RULES } from "@/lib/rules";
 
 export const metadata = { title: "The day" };
 
@@ -19,7 +19,7 @@ export default async function MaisonTransformations() {
         <h1>The open days</h1>
         <p>
           The minimum is {formatUsd(RULES.transformationMinimumCents)}. The deposit is{" "}
-          {formatUsd(RULES.depositCents)}, paid through Calendly, and it applies toward
+          {formatUsd(minimumDepositCents())}, paid through Calendly, and it applies toward
           the total. One client each day, at 10:00 a.m. Central.
         </p>
         <MaisonBooking

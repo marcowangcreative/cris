@@ -51,8 +51,8 @@ describe("availability adapters", () => {
     expect(handoff.mode).toBe("mock");
     if (handoff.mode !== "mock") return;
     expect(handoff.label).toBe(FAKE_CONFIRMATION);
-    expect(handoff.summary.minimumCents).toBe(120_000);
-    expect(handoff.summary.depositCents).toBe(60_000);
+    expect(handoff.summary.minimumCents).toBe(70_000);
+    expect(handoff.summary.depositCents).toBe(17_500);
     expect(JSON.stringify(handoff)).not.toContain("calendly.com");
   });
 
@@ -120,6 +120,6 @@ describe("date selection handoff", () => {
     expect(live.url).toContain("primary_color=d7261e");
     expect(live.url).toContain("background_color=f3f0e7");
     expect(live.url).toContain("text_color=161513");
-    expect(live.summary.depositCents).toBe(60_000);
+    expect(live.summary.depositCents).toBe(17_500);
   });
 });

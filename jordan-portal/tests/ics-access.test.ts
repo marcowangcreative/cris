@@ -36,7 +36,7 @@ describe("client access", () => {
     const view = toClientProject(db, IDS.avery, IDS.averyProject);
     expect(JSON.stringify(view)).not.toContain(PRIVATE_NOTE);
     expect(view).not.toHaveProperty("project_notes");
-    expect(view.reconciliation.balanceToCollectCents).toBe(60_000);
+    expect(view.reconciliation.balanceToCollectCents).toBe(90_000);
     expect(() =>
       readAssetForActor(db, { role: "client", clientId: IDS.quinn }, IDS.averyAsset),
     ).toThrow(/forbidden/i);

@@ -6,7 +6,7 @@ import { monthLabel } from "@/lib/domain/time";
 import { readDemoDb } from "@/lib/demo/store";
 import { publicCopy } from "@/lib/content";
 import { formatUsd } from "@/lib/format";
-import { getConfig, RULES } from "@/lib/rules";
+import { getConfig, minimumDepositCents, RULES } from "@/lib/rules";
 
 export const metadata = { title: "The drop" };
 
@@ -26,7 +26,7 @@ export default async function EditorialTransformations() {
       </h1>
       <p style={{ maxWidth: "36rem" }}>
         The minimum is {formatUsd(RULES.transformationMinimumCents)}. The reservation
-        deposit is {formatUsd(RULES.depositCents)}, paid through Calendly, and it
+        deposit is {formatUsd(minimumDepositCents())}, paid through Calendly, and it
         applies toward the total. One client each day, at 10:00 a.m. Central.
       </p>
       <div className="zine-film" aria-label="Before and after">

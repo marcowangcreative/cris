@@ -9,7 +9,7 @@ import {
 } from "@/lib/booking/handoff";
 import type { AvailabilityDay } from "@/lib/booking/types";
 import { formatUsd } from "@/lib/format";
-import { RULES } from "@/lib/rules";
+import { minimumDepositCents, RULES } from "@/lib/rules";
 
 export function ReleaseBooking({
   days,
@@ -77,7 +77,7 @@ export function ReleaseBooking({
           <h2 style={{ margin: "0.35rem 0 0" }}>{when}</h2>
           <p style={{ margin: "0.6rem 0 0" }}>
             {formatTime(time)} Central. The minimum is {formatUsd(RULES.transformationMinimumCents)}. The
-            deposit is {formatUsd(RULES.depositCents)}, collected only in the confirmation step.
+            deposit is {formatUsd(minimumDepositCents())}, collected only in the confirmation step.
           </p>
           {times.length > 1 ? (
             <div className="zine-times">

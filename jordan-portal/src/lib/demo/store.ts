@@ -79,10 +79,10 @@ export function readDemoDb(): Database {
 
 let chain: Promise<void> = Promise.resolve();
 
-export function updateDemoDb<T>(mutate: (db: Database) => T): Promise<T> {
-  const run = chain.then(() => {
+export function updateDemoDb<T>(mutate: (db: Database) => T | Promise<T>): Promise<T> {
+  const run = chain.then(async () => {
     const db = ensure();
-    const result = mutate(db);
+    const result = await mutate(db);
     const tmp = `${dbFile}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
     fs.renameSync(tmp, dbFile);

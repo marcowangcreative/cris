@@ -1,5 +1,9 @@
 # Design notes
 
+The current front door (`/` and `/book`) is white and black. Bodoni Moda for headings, Hanken Grotesk for text, no italics, no eyebrow labels. Hairline rules. One red, and only for hover and errors. Square buttons, underlined fields. Headline: “Hair worth the wait.” Appointments begin at $700. New clients apply. They do not see a public calendar.
+
+The notes below are earlier studies (Atelier, Apothecary, Editorial, Maison). They are not the current front door.
+
 Two concepts share one product. Atelier is the default. Apothecary is a separate layout at `/apothecary`, linked from the Atelier footer. Neither concept uses another house’s name, logo, crest, copy, or photography.
 
 ## Concept A — Atelier

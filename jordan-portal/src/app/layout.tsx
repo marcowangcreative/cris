@@ -5,6 +5,7 @@ import { isApothecaryPath, isEditorialPath, isMaisonPath } from "@/lib/concept";
 import { getConfig } from "@/lib/rules";
 import { liveSupabaseConfigured } from "@/lib/supabase/server";
 import "./globals.css";
+import "./front.css";
 
 const sans = Inter_Tight({
   subsets: ["latin"],
@@ -25,6 +26,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const apothecary = isApothecaryPath(pathname);
   const editorial = isEditorialPath(pathname);
   const maison = isMaisonPath(pathname);
+  const front =
+    pathname === "/" ||
+    pathname === "/book" ||
+    pathname.startsWith("/book/") ||
+    pathname.startsWith("/desk") ||
+    pathname.startsWith("/offer/") ||
+    pathname.startsWith("/rebook/");
   return (
     <html lang="en" className={`${sans.variable} h-full`}>
       <body
@@ -38,7 +46,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 : "min-h-full bg-white text-black antialiased"
         }
       >
-        {demo && !apothecary && !editorial && !maison ? (
+        {demo && !apothecary && !editorial && !maison && !front ? (
           <p className="border-b border-[#e5e7eb] px-4 py-2 text-center text-[12px] uppercase tracking-[0.05em] text-[#6a6a6a]">
             Demo studio. Fictional clients. No live payments, calendars, or email.
             {liveSupabaseConfigured()

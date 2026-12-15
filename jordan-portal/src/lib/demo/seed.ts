@@ -1,7 +1,8 @@
+import { defaultTemplates } from "@/lib/domain/applications";
 import { IDS, PRIVATE_NOTE, SAMPLE_VENUE } from "@/lib/ids";
 import type { Database } from "@/lib/types";
 
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 const SEEDED = "2026-11-02T15:00:00.000Z";
 
 export function createSeedDatabase(): Database {
@@ -275,7 +276,7 @@ export function createSeedDatabase(): Database {
         project_id: IDS.averyProject,
         type: "stripe_reservation_deposit",
         status: "succeeded",
-        amount_cents: 60_000,
+        amount_cents: 30_000,
         verification: "verified",
         external_ref: "pi_demo_avery_600",
         calendly_invitee_uri:
@@ -287,7 +288,7 @@ export function createSeedDatabase(): Database {
         project_id: IDS.quinnProject,
         type: "stripe_reservation_deposit",
         status: "succeeded",
-        amount_cents: 60_000,
+        amount_cents: 30_000,
         verification: "manual",
         external_ref: null,
         calendly_invitee_uri: null,
@@ -464,6 +465,33 @@ export function createSeedDatabase(): Database {
         updated_at: SEEDED,
       },
     ],
+    applications: [
+      {
+        id: "app-demo-casey",
+        full_name: "Casey Nguyen",
+        email: "casey.nguyen@example.com",
+        phone: "(713) 555-0190",
+        service: "color",
+        current_hair: "Grown-out brunette, no bleach.",
+        availability: "Weekday mornings in February.",
+        investment: "1000_1500",
+        hair_photo_name: "",
+        inspiration_photo_name: "",
+        status: "new",
+        last_message: "",
+        created_at: SEEDED,
+      },
+    ],
+    offers: [],
+    message_templates: defaultTemplates(),
+    rebook_links: [
+      {
+        id: "rebook-avery",
+        client_id: IDS.avery,
+        token: "rebook-avery-demo",
+      },
+    ],
+    referrals: [],
   };
 }
 

@@ -5,12 +5,12 @@ import { newId } from "@/lib/ids";
 import { cloneSeed } from "./helpers";
 
 describe("deposit math", () => {
-  it("shows $1,200 minus a $600 external deposit as a $600 Boulevard balance", () => {
+  it("shows a $1,200 total minus a 25% deposit as a $900 Boulevard balance", () => {
     const db = cloneSeed();
     const rec = reconcileProject(db, IDS.averyProject);
     expect(rec.agreedTotalCents).toBe(120_000);
-    expect(rec.depositCents).toBe(60_000);
-    expect(rec.balanceToCollectCents).toBe(60_000);
+    expect(rec.depositCents).toBe(30_000);
+    expect(rec.balanceToCollectCents).toBe(90_000);
     expect(rec.externalPaymentType).toBe("Stripe reservation deposit");
     expect(rec.recordedAsDiscount).toBe(false);
     expect(rec.discountCents).toBe(0);
@@ -26,7 +26,7 @@ describe("deposit math", () => {
     if (!project) throw new Error("missing project");
     project.agreed_total_cents = 240_000;
     const rec = reconcileProject(db, IDS.averyProject);
-    expect(rec.balanceToCollectCents).toBe(180_000);
+    expect(rec.balanceToCollectCents).toBe(210_000);
     expect(rec.discountCents).toBe(0);
     expect(rec.recordedAsDiscount).toBe(false);
   });
@@ -54,7 +54,7 @@ describe("deposit math", () => {
     const rec = reconcileProject(cloneSeed(), IDS.quinnProject);
     expect(rec.hasManual).toBe(true);
     expect(rec.hasVerified).toBe(false);
-    expect(rec.depositCents).toBe(60_000);
+    expect(rec.depositCents).toBe(30_000);
     expect(rec.balanceToCollectCents).toBeNull();
   });
 });

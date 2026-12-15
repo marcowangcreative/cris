@@ -1,12 +1,16 @@
 import { formatUsd } from "@/lib/format";
-import { RULES } from "@/lib/rules";
+import { minimumDepositCents, RULES } from "@/lib/rules";
 
 export const WEDDING_INTRO =
   "Wedding hair and makeup, thoughtfully planned around your celebration. Explore individual services or an all-inclusive bridal journey, tailored through a personal consultation. Inquire for availability.";
 
 export const publicCopy = {
   minimum: formatUsd(RULES.transformationMinimumCents),
-  deposit: formatUsd(RULES.depositCents),
+  deposit:
+    RULES.deposit.mode === "percent"
+      ? `${RULES.deposit.percent}%`
+      : formatUsd(RULES.deposit.cents),
+  depositOnMinimum: formatUsd(minimumDepositCents()),
   weddingIntro: WEDDING_INTRO,
   bookingTerms:
     "Placeholder. Cancellation, rescheduling, and refund terms are an open owner decision. They are not stated on this page, and this demo does not invent them.",

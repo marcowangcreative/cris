@@ -179,7 +179,7 @@ export function nextAction(
     return {
       title: "This date is not confirmed",
       detail:
-        "A transformation is confirmed only after the $600 deposit succeeds. A failed or missing payment is never a confirmed booking.",
+        "A transformation is confirmed only after the configured deposit succeeds. A failed or missing payment is never a confirmed booking.",
       href,
     };
   }

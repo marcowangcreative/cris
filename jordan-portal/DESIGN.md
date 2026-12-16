@@ -1,6 +1,6 @@
 # Design notes
 
-The current front door (`/` and `/book`) is white and black. Bodoni Moda for headings, Hanken Grotesk for text, no italics, no eyebrow labels. Hairline rules. One red, and only for hover and errors. Square buttons, underlined fields. Headline: “Hair worth the wait.” Appointments begin at $700. New clients apply. They do not see a public calendar.
+The current front door (`/` and `/book`) is a full-bleed portrait with the wordmark JORDAN WANG in Instrument Serif and the line HOUSTON, TEXAS & WORLDWIDE in Work Sans Light. Muted denim holds “A Day with Jordan.” Deep teal holds the rates, the booking panel, and the footer. Warm brown holds extensions, weddings, and at-home kits. Published day rates are $700, $1,100, and $2,250, each with a 50% deposit. There is no public calendar.
 
 The notes below are earlier studies (Atelier, Apothecary, Editorial, Maison). They are not the current front door.
 

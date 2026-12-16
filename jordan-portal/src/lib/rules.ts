@@ -1,25 +1,46 @@
 /**
- * Deposit is one setting. Percent is a share of the agreed total.
- * Flat is a fixed number of cents. The amount is not decided yet:
- * 25% is the default; a flat $150–$200 is the other option on the table.
+ * Deposit is half the booked tier, unless a future rule switches the mode.
+ * A 6–7 hour price and whether a cancelled deposit is forfeited or transferred
+ * are still open. They stay unset until someone decides.
  */
 export type DepositRule =
   | { readonly mode: "percent"; readonly percent: number }
   | { readonly mode: "flat"; readonly cents: number };
 
+export type DepositDisposition = "forfeit" | "transfer" | "undecided";
+
+/** Published day tiers. Nothing under $700. */
+export const DAY_TIERS = [
+  { id: "three", hours: "Up to 3 hours", cents: 70_000, depositCents: 35_000 },
+  { id: "five", hours: "Up to 5 hours", cents: 110_000, depositCents: 55_000 },
+  { id: "eight", hours: "8 hours and longer", cents: 225_000, depositCents: 112_500 },
+] as const;
+
+export const WEDDING_PACKAGES = [
+  { name: "The Wedding Preparation", cents: 225_000, depositCents: 112_500 },
+  { name: "The FLOWE Bride", cents: 340_000, depositCents: 170_000 },
+] as const;
+
+export const EXTENSIONS = {
+  kTipsFromCents: 120_000,
+  fullHeadCents: 340_000,
+  consultDepositCents: 20_000,
+} as const;
+
 /** Confirmed studio rules. Environment variables cannot lower the minimum. */
 export const RULES = {
   timezone: "America/Chicago",
   transformationMinimumCents: 70_000,
-  deposit: { mode: "percent", percent: 25 } as DepositRule,
-  /** Jordan replies within this many hours. */
+  deposit: { mode: "percent", percent: 50 } as DepositRule,
+  extensionConsultDepositCents: EXTENSIONS.consultDepositCents,
   responseHours: 24,
-  /** An offer of times expires after this many hours. */
   offerExpiryHours: 24,
   slotsOfferedMin: 2,
   slotsOfferedMax: 3,
-  cancellationWindowHours: 72,
+  cancellationNoticeWeeks: 6,
   acceptingNote: "Currently accepting appointments for February",
+  studioAddress: "1207 W 34th St #400, Houston, TX 77018",
+  neighborhood: "Oak Forest",
   publicStartHour: 10,
   publicStartMinute: 0,
   weekdaysPerWeek: 3,
@@ -30,6 +51,29 @@ export const RULES = {
   externalDepositType: "stripe_reservation_deposit" as const,
   externalDepositLabel: "Stripe reservation deposit",
 } as const;
+
+/** 6–7 hour appointments have no published price until this is set to a whole-cent amount at or above $700. */
+export function sixToSevenHourCents(): number | null {
+  const raw = process.env.SIX_SEVEN_HOUR_CENTS;
+  if (!raw) return null;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < RULES.transformationMinimumCents) return null;
+  return value;
+}
+
+export function depositOnCancel(): DepositDisposition {
+  const raw = process.env.DEPOSIT_ON_CANCEL;
+  if (raw === "forfeit" || raw === "transfer") return raw;
+  return "undecided";
+}
+
+/** A paid extension consult is credited toward the booking deposit. */
+export function bookingDepositAfterConsult(
+  bookingDepositCents: number,
+  consultPaidCents = 0,
+): number {
+  return Math.max(0, bookingDepositCents - consultPaidCents);
+}
 
 export function depositForTotal(
   totalCents: number,

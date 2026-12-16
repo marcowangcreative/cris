@@ -4,7 +4,7 @@ Demo portal for a Houston studio (planned domain jordanwangco.com, timezone Amer
 
 Two journeys:
 
-- **Appointments begin at $700.** New clients apply at `/book`. There is no public calendar. The deposit is one setting, default 25% of the agreed total, and can be switched to a flat amount. $150–$200 flat is still an open choice. Stripe and the calendar vendor are not connected in this demo.
+- **Appointments begin at $700** (up to 3 hours), **$1,100** (up to 5 hours), and **$2,250** (8 hours and longer). The deposit is 50% ($350 / $550 / $1,125). A 6–7 hour price is not set. New clients apply at `/book`. There is no public calendar. The client path is this app plus Stripe. Google Calendar is for display and busy time only. Boulevard is not the client booking path.
 - **Weddings & Bridal** are inquiry-only. An inquiry creates a wedding project and does not reserve a date. Bridal prices, inclusions, availability, and cancellation terms are placeholders until the owner decides them.
 
 Boulevard stays the system of record for retail SKUs and the final checkout. This portal plans the work: intake, uploads, proposals, and the studio desk.
@@ -24,7 +24,7 @@ Demo sign-in is on `/login`. No email is sent. Sample profiles:
 
 | Who | What you will see |
 | --- | --- |
-| Avery Lin | Confirmed transformation, proposal waiting, verified 25% deposit |
+| Avery Lin | Confirmed $1,100 day, proposal waiting, verified $550 deposit |
 | Quinn Harper | Intake still open, deposit entered manually |
 | Sage Romero | Wedding inquiry, no date held |
 | Reese Calder | Confirmed wedding commitment |
@@ -48,7 +48,7 @@ The local database lives in `.data/` and is gitignored.
 ## What demo mode does
 
 - Public landing, Private Transformations, and Weddings & Bridal inquiry.
-- Signature-checked Calendly webhook. Duplicate deliveries are ignored via `integration_events.dedupe_key`. A succeeded deposit is stored once, as `stripe_reservation_deposit`, never as a discount. The amount has to match the deposit setting (25% of the minimum until a total is agreed, or a flat amount if you switch the setting). A failed or missing payment does not confirm the booking.
+- Signature-checked webhook. Duplicate deliveries are ignored via `integration_events.dedupe_key`. A succeeded deposit is stored once, as `stripe_reservation_deposit`, never as a discount. The amount has to match 50% of the booked total. A failed or missing payment does not confirm the booking.
 - Magic-link sign-in that is shown on screen instead of emailed, plus one-click demo profiles.
 - Client portal: next action, 10:00 a.m. day, included consultation, hair and chemical intake, private photo uploads, proposal approval with a timestamp, deposit and balance, separate marketing-photo consent, and a separate wedding view. Private stylist notes are not on this side.
 - Studio desk: upcoming work, search, release batches with a pre-publish checklist, wedding pipeline only an admin can confirm, commitments that block transformation days, a sanitized ICS conflict feed, external Calendly / Stripe / Boulevard ids, an exceptions queue, and the Boulevard reconciliation helper.
@@ -64,7 +64,7 @@ Configure this before any real date is sold. The portal does not create the Cale
 - [ ] Date-specific availability only. Do not leave a repeating open schedule that ignores the monthly release.
 - [ ] One start time: 10:00 a.m. America/Chicago.
 - [ ] A full-day duration, or buffers that cover the rest of the workday, so a second client cannot book the same day.
-- [ ] Payment required before the invitee is confirmed. Amount: the deposit setting (default 25% of the service total). Stripe is connected inside Calendly, not inside this app. A flat $150–$200 is still undecided.
+- [ ] Payment required before the time is confirmed. Amount: 50% of the booked tier. Stripe is the client payment path. This demo does not charge a card.
 - [ ] A separate consultation event type. No fee. Default 30 minutes. Do not reuse the transformation event.
 - [ ] The wedding conflict calendar connected, fed by the sanitized ICS export (`/api/admin/conflicts.ics` while a studio admin is signed in). That feed has no client names, notes, or contact details.
 - [ ] Webhook subscription for `invitee.created` and `invitee.canceled`, pointed at `/api/webhooks/calendly`, signed with `CALENDLY_WEBHOOK_SIGNING_SECRET`.
@@ -80,7 +80,7 @@ New clients do not see a public calendar. They apply at `/book`. Returning clien
 
 To read live availability instead:
 
-1. In Calendly, turn on payments for the transformation event type and connect Stripe. The deposit has to match the setting in `src/lib/rules.ts` (default 25%). This app still never sees the card. Boulevard is the other option and is not connected; whether its API can offer, hold, and charge a specific slot is still open, so offers stay manual until that is known. Set `BOOKING_PROVIDER` to `mock` (default), `calendly`, or `boulevard`. Only `mock` runs in this demo.
+1. Connect Stripe for the deposit and the remainder. Google Calendar is display and busy time only. Resend and Twilio are the mail and text path, and they are not connected here. Boulevard is not used for this booking flow. Whether it remains for other stylists, retail, and reporting is open. Set `BOOKING_PROVIDER=mock` for the demo. `SIX_SEVEN_HOUR_CENTS` is unset until a 6–7 hour price exists. `DEPOSIT_ON_CANCEL` is `forfeit` or `transfer`; unset means that choice is still open. Six weeks' notice is the rule either way.
 2. Set `CALENDLY_EVENT_TYPE_URI` to that event type’s API URI (`https://api.calendly.com/event_types/...`).
 3. Set `CALENDLY_TOKEN` to a personal access token. Keep it server-only. Do not commit it, and do not put it in a `NEXT_PUBLIC_` variable.
 4. Set `NEXT_PUBLIC_CALENDLY_TRANSFORMATION_URL` to the same event’s public link.
@@ -96,7 +96,7 @@ Per project, the studio desk shows the agreed service total, the external deposi
 2. The deposit was already collected. Do not charge it again.
 3. Record that deposit in Boulevard as an external payment type named **Stripe reservation deposit**.
 4. Never record it as a discount, a coupon, or a reduced service price.
-5. Collect the remaining balance in Boulevard. On a $1,200 total with the default 25% deposit, that balance is $900. A $700 appointment deposits $175.
+5. Collect the remaining balance at the appointment. On the $1,100 day the deposit is $550 and the balance is $550. On the $700 day the deposit is $350 and the balance is $350.
 6. Paste the Boulevard order reference back onto the project.
 7. If the desk flags a duplicate deposit, stop and reconcile before checkout.
 8. Amounts marked **verified** came from the webhook. Amounts marked **manually entered** were typed by the studio and still need a human check.

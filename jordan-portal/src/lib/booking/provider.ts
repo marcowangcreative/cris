@@ -1,8 +1,8 @@
 /**
  * Slot holds and deposits sit behind this interface.
- * Demo mode uses the mock. Calendly+Stripe and Boulevard are stubs:
- * Boulevard's API is not confirmed to offer, hold, and charge a specific slot,
- * so live offers stay manual until that is known.
+ * The client path is this app plus Stripe. Google Calendar is display and busy only.
+ * Boulevard is not the client booking path. It may still be used later for other
+ * stylists, retail, and reporting. That role is open. Demo mode uses the mock.
  */
 
 export interface SlotCheck {
@@ -95,7 +95,7 @@ export const calendlyBookingProvider = disconnected(
 
 export const boulevardBookingProvider = disconnected(
   "boulevard",
-  "Boulevard is not connected. Whether its API can offer, hold, and charge a specific slot is still an open question, so offers stay manual.",
+  "Boulevard is not the client booking path. Its remaining role, if any, is other stylists, retail, and reporting.",
 );
 
 export function bookingProvider(

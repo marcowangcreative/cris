@@ -35,7 +35,7 @@ export default async function OfferPage({
         </p>
         {offer.status === "expired" ? <p className="front-error">This offer has expired.</p> : null}
         {query.reserved ? (
-          <p>Fake confirmation. The deposit was not charged. Calendly and Boulevard are not connected.</p>
+          <p>Fake confirmation. The deposit was not charged. Stripe is not connected.</p>
         ) : null}
         {query.error ? <p className="front-error">{query.error}</p> : null}
         {offer.status !== "reserved" && offer.status !== "expired" ? (
@@ -49,7 +49,7 @@ export default async function OfferPage({
               </label>
             ))}
             <p>
-              <button type="submit">Reserve appointment</button>
+              <button type="submit">Confirm & pay {formatUsd(deposit)}</button>
             </p>
           </form>
         ) : null}

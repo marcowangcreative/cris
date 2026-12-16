@@ -40,7 +40,10 @@ export async function submitApplication(formData: FormData): Promise<void> {
             fullName: String(formData.get("fullName") ?? ""),
             email: String(formData.get("email") ?? ""),
             phone: String(formData.get("phone") ?? ""),
-            service: String(formData.get("service") ?? ""),
+            services: formData.getAll("services").map(String),
+            cutLength: String(formData.get("cutLength") ?? ""),
+            cutShape: String(formData.get("cutShape") ?? ""),
+            cutStyling: String(formData.get("cutStyling") ?? ""),
             currentHair: String(formData.get("currentHair") ?? ""),
             availability: String(formData.get("availability") ?? ""),
             investment: String(formData.get("investment") ?? ""),
@@ -102,7 +105,6 @@ export async function runDeskAction(formData: FormData): Promise<void> {
           action,
           String(formData.get("body") ?? ""),
           now.toISOString(),
-          String(formData.get("stylistName") ?? ""),
         ),
       );
     }

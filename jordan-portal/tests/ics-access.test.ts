@@ -36,7 +36,7 @@ describe("client access", () => {
     const view = toClientProject(db, IDS.avery, IDS.averyProject);
     expect(JSON.stringify(view)).not.toContain(PRIVATE_NOTE);
     expect(view).not.toHaveProperty("project_notes");
-    expect(view.reconciliation.balanceToCollectCents).toBe(90_000);
+    expect(view.reconciliation.balanceToCollectCents).toBe(55_000);
     expect(() =>
       readAssetForActor(db, { role: "client", clientId: IDS.quinn }, IDS.averyAsset),
     ).toThrow(/forbidden/i);
@@ -61,8 +61,8 @@ describe("public copy", () => {
       .join("\n");
     expect(source).not.toMatch(/2,?400|3,?600/);
     expect(source).toContain(publicCopy.weddingIntro);
-    expect(fs.readFileSync(path.join(root, "src/app/weddings/page.tsx"), "utf8")).not.toContain(
-      "$",
-    );
+    expect(source).toContain("The Wedding Preparation");
+    expect(source).toContain("The FLOWE Bride");
+    expect(source.toLowerCase()).not.toContain("bridal party price list");
   });
 });

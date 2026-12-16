@@ -12,7 +12,7 @@ export default function TransformationsPage() {
     `New clients apply. There is no public calendar. ${RULES.acceptingNote}.`,
     `Jordan replies within ${RULES.responseHours} hours with ${RULES.slotsOfferedMin} or ${RULES.slotsOfferedMax} times. The offer expires in ${RULES.offerExpiryHours} hours.`,
     `A ${publicCopy.deposit} deposit holds the time. It applies toward the total. The minimum is ${publicCopy.minimum}.`,
-    `Cancel inside ${RULES.cancellationWindowHours} hours and the deposit is not returned. That window is a starting rule, not a finished policy.`,
+    `Give ${RULES.cancellationNoticeWeeks} weeks' notice to change a day. Whether the deposit is forfeited or moved is not set yet.`,
     `Returning clients use a private rebooking link and skip the application.`,
     `The balance is collected in Boulevard at the end. The deposit is recorded there as an external payment, not as a discount.`,
   ];

@@ -13,7 +13,15 @@ import type {
 } from "@/lib/types";
 import { DomainError } from "./errors";
 
-const SERVICES: ApplicationService[] = ["color", "extensions", "full_transformation"];
+const SERVICES: ApplicationService[] = [
+  "transformational_cut",
+  "dimensional_color",
+  "blonding",
+  "extensions",
+  "color_correction",
+  "wedding",
+  "advice",
+];
 const BANDS: InvestmentBand[] = [
   "700_1000",
   "1000_1500",
@@ -23,9 +31,13 @@ const BANDS: InvestmentBand[] = [
 ];
 
 export const SERVICE_LABEL: Record<ApplicationService, string> = {
-  color: "Color",
+  transformational_cut: "Transformational cut",
+  dimensional_color: "Dimensional color",
+  blonding: "Blonding",
   extensions: "Extensions",
-  full_transformation: "Full transformation",
+  color_correction: "Color correction",
+  wedding: "Wedding",
+  advice: "Jordan's advice",
 };
 
 export const BAND_LABEL: Record<InvestmentBand, string> = {
@@ -40,7 +52,6 @@ const ACTION_STATUS: Record<DeskAction, ApplicationStatus> = {
   offer: "offered",
   more_info: "more_info",
   waitlist: "waitlist",
-  refer: "referred",
   decline: "declined",
 };
 
@@ -59,10 +70,6 @@ export function defaultTemplates(): MessageTemplate[] {
       body: "I don't have a day in this window. I can add you to the waitlist.",
     },
     {
-      action: "refer",
-      body: "I can't take this one. I'm asking another stylist at Flowe to be in touch.",
-    },
-    {
       action: "decline",
       body: "I can't take this appointment. Thank you for writing.",
     },
@@ -75,10 +82,13 @@ export function createApplication(
     fullName: string;
     email: string;
     phone: string;
-    service: string;
+    services: string[];
+    cutLength?: string;
+    cutShape?: string;
+    cutStyling?: string;
     currentHair: string;
     availability: string;
-    investment: string;
+    investment?: string;
     hairPhotoName?: string;
     inspirationPhotoName?: string;
   },
@@ -92,10 +102,19 @@ export function createApplication(
   if (!fullName || !email.includes("@") || !phone || !currentHair || !availability) {
     throw new DomainError("Name, email, phone, current hair, and availability are required.");
   }
-  if (!SERVICES.includes(input.service as ApplicationService)) {
-    throw new DomainError("Choose color, extensions, or a full transformation.");
+  const services = [...new Set(input.services)].filter((item): item is ApplicationService =>
+    SERVICES.includes(item as ApplicationService),
+  );
+  if (services.length === 0) {
+    throw new DomainError("Choose at least one service.");
   }
-  if (!BANDS.includes(input.investment as InvestmentBand)) {
+  if (services.includes("transformational_cut")) {
+    if (!input.cutLength?.trim() || !input.cutShape?.trim() || !input.cutStyling?.trim()) {
+      throw new DomainError("A cut needs length, shape, and how you style it.");
+    }
+  }
+  const investment = (input.investment || "open") as InvestmentBand;
+  if (!BANDS.includes(investment)) {
     throw new DomainError("Choose an investment range.");
   }
   const application: StudioApplication = {
@@ -103,10 +122,13 @@ export function createApplication(
     full_name: fullName,
     email,
     phone,
-    service: input.service as ApplicationService,
+    services,
+    cut_length: input.cutLength?.trim() || "",
+    cut_shape: input.cutShape?.trim() || "",
+    cut_styling: input.cutStyling?.trim() || "",
     current_hair: currentHair,
     availability,
-    investment: input.investment as InvestmentBand,
+    investment,
     hair_photo_name: input.hairPhotoName?.trim() || "",
     inspiration_photo_name: input.inspirationPhotoName?.trim() || "",
     status: "new",
@@ -260,7 +282,6 @@ export function applyDeskAction(
   action: DeskAction,
   message: string,
   nowIso: string,
-  stylistName = "",
 ): void {
   const application = db.applications.find((item) => item.id === applicationId);
   if (!application) throw new DomainError("Application not found.");
@@ -269,14 +290,5 @@ export function applyDeskAction(
   application.status = ACTION_STATUS[action];
   application.last_message = body;
   saveTemplate(db, action, body);
-  if (action === "refer") {
-    const name = stylistName.trim() || "Another Flowe stylist";
-    db.referrals.push({
-      id: newId(),
-      application_id: application.id,
-      stylist_name: name,
-      note: body,
-      created_at: nowIso,
-    });
-  }
+  void nowIso;
 }

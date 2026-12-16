@@ -2,7 +2,7 @@ import { defaultTemplates } from "@/lib/domain/applications";
 import { IDS, PRIVATE_NOTE, SAMPLE_VENUE } from "@/lib/ids";
 import type { Database } from "@/lib/types";
 
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 const SEEDED = "2026-11-02T15:00:00.000Z";
 
 export function createSeedDatabase(): Database {
@@ -31,7 +31,7 @@ export function createSeedDatabase(): Database {
         client_id: IDS.avery,
         kind: "transformation",
         status: "confirmed",
-        agreed_total_cents: 120_000,
+        agreed_total_cents: 110_000,
         total_approved_at: null,
         calendly_event_uri:
           "https://api.calendly.com/scheduled_events/demo-avery-event",
@@ -261,7 +261,7 @@ export function createSeedDatabase(): Database {
         version: 1,
         scope:
           "Cut, color, and a finished style, within the agreed transformation.",
-        final_price_cents: 120_000,
+        final_price_cents: 110_000,
         estimated_time:
           "Placeholder: about four hours in the studio. A standard duration is not confirmed.",
         maintenance:
@@ -276,7 +276,7 @@ export function createSeedDatabase(): Database {
         project_id: IDS.averyProject,
         type: "stripe_reservation_deposit",
         status: "succeeded",
-        amount_cents: 30_000,
+        amount_cents: 55_000,
         verification: "verified",
         external_ref: "pi_demo_avery_600",
         calendly_invitee_uri:
@@ -288,7 +288,7 @@ export function createSeedDatabase(): Database {
         project_id: IDS.quinnProject,
         type: "stripe_reservation_deposit",
         status: "succeeded",
-        amount_cents: 30_000,
+        amount_cents: 55_000,
         verification: "manual",
         external_ref: null,
         calendly_invitee_uri: null,
@@ -471,7 +471,10 @@ export function createSeedDatabase(): Database {
         full_name: "Casey Nguyen",
         email: "casey.nguyen@example.com",
         phone: "(713) 555-0190",
-        service: "color",
+        services: ["dimensional_color"],
+        cut_length: "",
+        cut_shape: "",
+        cut_styling: "",
         current_hair: "Grown-out brunette, no bleach.",
         availability: "Weekday mornings in February.",
         investment: "1000_1500",

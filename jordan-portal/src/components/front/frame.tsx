@@ -1,17 +1,16 @@
-import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Instrument_Serif, Work_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 
-const display = Bodoni_Moda({
+const display = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: "normal",
-  variable: "--font-bodoni",
+  weight: "400",
+  variable: "--font-display",
 });
 
-const sans = Hanken_Grotesk({
+const sans = Work_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-hanken",
+  weight: ["300", "400"],
+  variable: "--font-work",
 });
 
 export function FrontFrame({ children }: { children: ReactNode }) {

@@ -41,7 +41,7 @@ describe("Calendly webhooks", () => {
     expect(deposit).toMatchObject({
       type: "stripe_reservation_deposit",
       status: "succeeded",
-      amount_cents: 17_500,
+      amount_cents: 35_000,
       verification: "verified",
       external_ref: "pi_demo_parker_001",
     });

@@ -33,17 +33,17 @@ export default async function DeskPage({
               <span />
               <div>
                 <p>
-                  {application.full_name} · {SERVICE_LABEL[application.service]} ·{" "}
+                  {application.full_name} ·{" "}
+                  {application.services.map((item) => SERVICE_LABEL[item]).join(", ")} ·{" "}
                   {BAND_LABEL[application.investment]}
                 </p>
                 <p>{application.status.replaceAll("_", " ")}</p>
                 <p>{application.current_hair}</p>
                 {(
                   [
-                    ["offer", "Offer times"],
-                    ["more_info", "Ask for more"],
+                    ["offer", "Approve & send link"],
+                    ["more_info", "Request info"],
                     ["waitlist", "Waitlist"],
-                    ["refer", "Refer to Flowe"],
                     ["decline", "Decline"],
                   ] as const
                 ).map(([action, label]) => (
@@ -72,27 +72,21 @@ export default async function DeskPage({
                         </label>
                         <label>
                           Low dollars
-                          <input name="priceLow" defaultValue="950" />
+                          <input name="priceLow" defaultValue="1100" />
                         </label>
                         <label>
                           High dollars
-                          <input name="priceHigh" defaultValue="1150" />
+                          <input name="priceHigh" defaultValue="1100" />
                         </label>
                         <label>
                           Hours
-                          <input name="durationHours" defaultValue="4" />
+                          <input name="durationHours" defaultValue="5" />
                         </label>
                         <label>
                           Times, one per line
                           <textarea name="slots" rows={3} defaultValue={slots} />
                         </label>
                       </>
-                    ) : null}
-                    {action === "refer" ? (
-                      <label>
-                        Flowe stylist
-                        <input name="stylistName" defaultValue="Another Flowe stylist" />
-                      </label>
                     ) : null}
                     <button type="submit">{label}</button>
                   </form>

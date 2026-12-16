@@ -6,16 +6,26 @@ import {
   refreshOffer,
 } from "@/lib/domain/applications";
 import { bookingProvider, calendlyBookingProvider, boulevardBookingProvider } from "@/lib/booking/provider";
-import { depositForTotal, minimumDepositCents, RULES } from "@/lib/rules";
+import {
+  bookingDepositAfterConsult,
+  DAY_TIERS,
+  depositForTotal,
+  depositOnCancel,
+  minimumDepositCents,
+  RULES,
+  sixToSevenHourCents,
+} from "@/lib/rules";
 import { cloneSeed } from "./helpers";
 
 describe("deposit config", () => {
-  it("defaults to 25% of the total and can be a flat amount", () => {
-    expect(RULES.transformationMinimumCents).toBe(70_000);
-    expect(RULES.deposit).toEqual({ mode: "percent", percent: 25 });
-    expect(minimumDepositCents()).toBe(17_500);
-    expect(depositForTotal(120_000)).toBe(30_000);
-    expect(depositForTotal(95_000, { mode: "flat", cents: 20_000 })).toBe(20_000);
+  it("charges half of each published tier and credits an extension consult", () => {
+    expect(RULES.deposit).toEqual({ mode: "percent", percent: 50 });
+    expect(DAY_TIERS.map((tier) => tier.depositCents)).toEqual([35_000, 55_000, 112_500]);
+    expect(minimumDepositCents()).toBe(35_000);
+    expect(depositForTotal(110_000)).toBe(55_000);
+    expect(bookingDepositAfterConsult(55_000, 20_000)).toBe(35_000);
+    expect(sixToSevenHourCents()).toBeNull();
+    expect(depositOnCancel()).toBe("undecided");
   });
 });
 
@@ -28,7 +38,7 @@ describe("applications", () => {
         fullName: "Riley Cho",
         email: "riley.cho@example.com",
         phone: "(713) 555-0101",
-        service: "extensions",
+        services: ["extensions"],
         currentHair: "Fine, previously highlighted.",
         availability: "Thursday mornings",
         investment: "open",
@@ -77,6 +87,6 @@ describe("booking providers", () => {
     const calendly = await calendlyBookingProvider.recheck("2027-02-03T16:00:00.000Z", new Date());
     const boulevard = await boulevardBookingProvider.recheck("2027-02-03T16:00:00.000Z", new Date());
     expect(calendly.open).toBe(false);
-    expect(boulevard.reason).toMatch(/open question/i);
+    expect(boulevard.reason).toMatch(/not the client booking path/i);
   });
 });

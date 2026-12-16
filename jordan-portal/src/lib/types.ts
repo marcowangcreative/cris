@@ -240,7 +240,14 @@ export interface Consent {
   updated_at: string;
 }
 
-export type ApplicationService = "color" | "extensions" | "full_transformation";
+export type ApplicationService =
+  | "transformational_cut"
+  | "dimensional_color"
+  | "blonding"
+  | "extensions"
+  | "color_correction"
+  | "wedding"
+  | "advice";
 
 export type InvestmentBand =
   | "700_1000"
@@ -261,14 +268,17 @@ export type ApplicationStatus =
   | "referred"
   | "declined";
 
-export type DeskAction = "offer" | "more_info" | "waitlist" | "refer" | "decline";
+export type DeskAction = "offer" | "more_info" | "waitlist" | "decline";
 
 export interface StudioApplication {
   id: string;
   full_name: string;
   email: string;
   phone: string;
-  service: ApplicationService;
+  services: ApplicationService[];
+  cut_length: string;
+  cut_shape: string;
+  cut_styling: string;
   current_hair: string;
   availability: string;
   investment: InvestmentBand;

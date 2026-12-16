@@ -2,7 +2,7 @@ import { formatUsd } from "@/lib/format";
 import { minimumDepositCents, RULES } from "@/lib/rules";
 
 export const WEDDING_INTRO =
-  "Wedding hair and makeup, thoughtfully planned around your celebration. Explore individual services or an all-inclusive bridal journey, tailored through a personal consultation. Inquire for availability.";
+  "Two ways to prepare for the wedding day. There is no bridal party price. An inquiry does not reserve a date.";
 
 export const publicCopy = {
   minimum: formatUsd(RULES.transformationMinimumCents),
@@ -20,7 +20,7 @@ export const publicCopy = {
   unsuitableConsult:
     "Placeholder. What happens when a consultation shows the service is not a fit is an open owner decision.",
   bridalPricing:
-    "Scope, pricing, availability, and cancellation terms are not published for weddings. The studio confirms them in consultation. An inquiry does not reserve a date.",
+    "The Wedding Preparation is $2,250, with a $1,125 deposit. The FLOWE Bride is $3,400, with a $1,700 deposit. There is no bridal party price.",
 };
 
 export const WEEKDAY_LABELS = [

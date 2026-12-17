@@ -54,7 +54,9 @@ describe("public copy", () => {
       "src/app/transformations/page.tsx",
       "src/app/weddings/page.tsx",
       "src/components/wedding-form.tsx",
+      "src/components/front/bridal-inquiry.tsx",
       "src/lib/content.ts",
+      "src/lib/rules.ts",
     ];
     const source = files
       .map((file) => fs.readFileSync(path.join(root, file), "utf8"))

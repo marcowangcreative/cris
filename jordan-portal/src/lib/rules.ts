@@ -1,7 +1,7 @@
 /**
- * Deposit is half the booked tier, unless a future rule switches the mode.
- * A 6–7 hour price and whether a cancelled deposit is forfeited or transferred
- * are still open. They stay unset until someone decides.
+ * Deposit is this percent of the session Jordan offers.
+ * Whether a cancelled deposit is forfeited or transferred is still open.
+ * Wedding tiers are proposed and not confirmed. They live here so a change is one edit.
  */
 export type DepositRule =
   | { readonly mode: "percent"; readonly percent: number }
@@ -10,25 +10,78 @@ export type DepositRule =
 export type DepositDisposition = "forfeit" | "transfer" | "undecided";
 
 /**
- * Every published and pending rate lives here. Deposits are not typed a second
- * time: they are this percent of the tier. A null price is not shown.
- * One client per day. 6h and 7h, and any hourly overage, are unset.
+ * Every published and internal rate lives here. Deposits are this percent of
+ * the price. Public pages use `SESSIONS` and `WEDDING_PACKAGES` only.
+ * `internalHours` and `internalPackLimit` are not shown.
+ * One guest a day. Wedding tiers stay proposed until `weddingsConfirmed` is true.
  */
 export const PRICING = {
   deposit: { mode: "percent", percent: 50 } as DepositRule,
-  /** Extra hours past the longest published tier. Null until a rate is chosen. */
+  /** Extra time past a session. Null, and not shown, until a rate is chosen. */
   hourlyOverageCents: null as number | null,
-  dayTiers: [
-    { id: "three", lengthHours: 3, label: "Up to 3 hours", cents: 70_000 as number | null },
-    { id: "five", lengthHours: 5, label: "Up to 5 hours", cents: 110_000 as number | null },
-    { id: "six", lengthHours: 6, label: "6 hours", cents: null },
-    { id: "seven", lengthHours: 7, label: "7 hours", cents: null },
-    { id: "eight", lengthHours: 8, label: "8 hours and longer", cents: 225_000 as number | null },
+  weddingsConfirmed: false,
+  /** No public add-ons. An empty list stays off the weddings page. */
+  weddingAddons: [] as readonly string[],
+  sessions: [
+    {
+      id: "edit",
+      name: "The Edit",
+      startingCents: 70_000,
+      note: "Subtle density work is included.",
+      internalHours: 3 as number | null,
+      internalPackLimit: "Subtle density only",
+    },
+    {
+      id: "dimension",
+      name: "The Dimension",
+      startingCents: 140_000,
+      note: "",
+      internalHours: 5 as number | null,
+      internalPackLimit: "Not published",
+    },
+    {
+      id: "correction",
+      name: "The Correction",
+      startingCents: 230_000,
+      note: "",
+      internalHours: null as number | null,
+      internalPackLimit: "Not published",
+    },
+    {
+      id: "full-day",
+      name: "The Full Day",
+      startingCents: 340_000,
+      note: "",
+      internalHours: 8 as number | null,
+      internalPackLimit: "Full installation, not published",
+    },
   ],
   weddings: [
-    { name: "The Wedding Preparation", cents: 225_000 },
-    { name: "The FLOWE Bride", cents: 340_000 },
+    {
+      id: "preparation",
+      name: "The Wedding Preparation",
+      cents: 225_000,
+      forWhom: "For a bride who brings her own stylist on the day.",
+      includes: [
+        "Bridal hair plan",
+        "Color",
+        "Shaping",
+        "Extensions",
+        "Treatments",
+        "Brows",
+        "Skincare",
+        "Bridal preview",
+      ],
+    },
+    {
+      id: "flowe-bride",
+      name: "The FLOWE Bride",
+      cents: 340_000,
+      forWhom: "One bride. No bridal party. No add-ons.",
+      includes: ["Jordan styling the bride on the wedding day"],
+    },
   ],
+  /** Kept for a credited consult. Not printed on the public menu. */
   extensions: {
     kTipsFromCents: 120_000,
     fullHeadCents: 340_000,
@@ -39,8 +92,8 @@ export const PRICING = {
 /** Confirmed studio rules. Environment variables cannot lower the minimum. */
 export const RULES = {
   timezone: "America/Chicago",
-  /** Same number as the first priced day tier. Do not set a second minimum here. */
-  transformationMinimumCents: PRICING.dayTiers[0].cents ?? 0,
+  /** Same number as the first session. Do not set a second minimum here. */
+  transformationMinimumCents: PRICING.sessions[0].startingCents,
   deposit: PRICING.deposit,
   extensionConsultDepositCents: PRICING.extensions.consultDepositCents,
   responseHours: 24,
@@ -62,12 +115,12 @@ export const RULES = {
   externalDepositLabel: "Stripe reservation deposit",
 } as const;
 
-/** Null while either the 6h or 7h tier in PRICING.dayTiers has no price. */
+/** Null unless a session is explicitly capped at both 6 and 7 hours. Those caps are not published. */
 export function sixToSevenHourCents(): number | null {
-  const six = PRICING.dayTiers.find((tier) => tier.lengthHours === 6)?.cents ?? null;
-  const seven = PRICING.dayTiers.find((tier) => tier.lengthHours === 7)?.cents ?? null;
-  if (six == null || seven == null) return null;
-  return six;
+  const six = PRICING.sessions.find((session) => session.internalHours === 6);
+  const seven = PRICING.sessions.find((session) => session.internalHours === 7);
+  if (!six || !seven) return null;
+  return six.startingCents;
 }
 
 export function depositOnCancel(): DepositDisposition {
@@ -95,26 +148,33 @@ export function depositForTotal(
   return Math.round((totalCents * rule.percent) / 100);
 }
 
-function priced<T extends { cents: number | null }>(
-  tier: T,
-): tier is T & { cents: number } {
-  return tier.cents != null;
-}
-
-/** Day lengths with a price. 6h and 7h stay off this list while their cents are null. */
-export const DAY_TIERS = PRICING.dayTiers.filter(priced).map((tier) => ({
-  id: tier.id,
-  lengthHours: tier.lengthHours,
-  hours: tier.label,
-  cents: tier.cents,
-  depositCents: depositForTotal(tier.cents),
+/** Public sessions. Hours and pack limits are left off on purpose. */
+export const SESSIONS = PRICING.sessions.map((session) => ({
+  id: session.id,
+  name: session.name,
+  cents: session.startingCents,
+  note: session.note,
+  depositCents: depositForTotal(session.startingCents),
 }));
 
+const preparation = PRICING.weddings[0];
+
+/** Public wedding options. The FLOWE Bride includes everything in the preparation, plus its own lines. */
 export const WEDDING_PACKAGES = PRICING.weddings.map((item) => ({
+  id: item.id,
   name: item.name,
   cents: item.cents,
+  forWhom: item.forWhom,
+  includes:
+    item.id === "flowe-bride"
+      ? [...preparation.includes, ...item.includes]
+      : [...item.includes],
   depositCents: depositForTotal(item.cents),
 }));
+
+export const WEDDINGS_CONFIRMED = PRICING.weddingsConfirmed;
+
+export const WEDDING_ADDONS = PRICING.weddingAddons;
 
 export const EXTENSIONS = PRICING.extensions;
 
@@ -124,6 +184,16 @@ export const HOURLY_OVERAGE_CENTS = PRICING.hourlyOverageCents;
 export function overageCents(extraHours: number): number | null {
   if (HOURLY_OVERAGE_CENTS == null || extraHours <= 0) return null;
   return HOURLY_OVERAGE_CENTS * extraHours;
+}
+
+/** Spoken deposit line. Follows the percent in PRICING. */
+export function depositVoice(): string {
+  if (PRICING.deposit.mode === "flat") {
+    return "A set deposit holds the day. The rest is due when we are finished.";
+  }
+  const share =
+    PRICING.deposit.percent === 50 ? "half" : `${PRICING.deposit.percent}% of`;
+  return `The deposit is ${share} the session I offer. It holds the day. The rest is due when we are finished.`;
 }
 
 /** Deposit on the published minimum, used when a total is not agreed yet. */

@@ -1,12 +1,15 @@
 .front {
-  --denim: #8ea0b0;
-  --denim-light: #d7e2ea;
-  --brown: #6e5344;
-  --brown-paper: #efe4d8;
-  --teal: #143e3c;
-  --teal-ink: #f4f7f6;
+  --rose: #e2c4cc;
+  --mauve: #765662;
+  --plum: #432a38;
+  --denim: var(--rose);
+  --denim-light: var(--rose);
+  --brown: var(--plum);
+  --brown-paper: var(--rose);
+  --teal: var(--plum);
+  --teal-ink: var(--rose);
   min-height: 100vh;
-  background: #f7f5f2;
+  background: var(--rose);
   color: #1a1a1a;
   font-family: var(--font-work), "Work Sans", Helvetica, sans-serif;
   font-weight: 300;
@@ -60,6 +63,7 @@
   right: 0;
   left: 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 1.5rem;
   padding: 1.4rem 1.5rem;
@@ -102,14 +106,15 @@
 }
 
 .day {
-  background: var(--denim);
-  color: #172028;
+  background: var(--rose);
+  color: var(--plum);
   padding: 18vh 8vw;
 }
 
 .day h2 {
   margin: 0;
   max-width: 10ch;
+  color: var(--mauve);
   font-size: clamp(3.5rem, 8vw, 6.5rem);
 }
 
@@ -123,6 +128,12 @@
   background: var(--teal);
   color: var(--teal-ink);
   padding: 12vh 6vw 8vh;
+}
+
+.rates > p {
+  margin: 0 0 2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .rate {
@@ -168,6 +179,7 @@
 
 .story h2 {
   margin: 2.5rem 0 0.6rem;
+  color: var(--mauve);
   font-size: clamp(2.6rem, 5vw, 4.2rem);
 }
 
@@ -212,6 +224,11 @@
 .front-drawer h2 {
   margin: 0.35rem 0 1rem;
   font-size: clamp(2.4rem, 6vw, 3.4rem);
+}
+
+.front-drawer label {
+  display: block;
+  margin-top: 1rem;
 }
 
 .front-drawer input[type="text"],
@@ -261,7 +278,101 @@
 }
 
 .front-error {
-  color: #f0c7b0;
+  color: #fff;
+}
+
+.bridal .front-error {
+  color: var(--plum);
+}
+
+.bridal {
+  background: var(--rose);
+  color: var(--plum);
+  padding: 4rem 8vw 6rem;
+}
+
+.bridal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 8vh;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bridal h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(3.2rem, 8vw, 6rem);
+}
+
+.bridal-lead {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+}
+
+.bridal-option {
+  border-top: 1px solid var(--plum);
+  margin-top: 2.5rem;
+  padding-top: 1.4rem;
+}
+
+.bridal-option h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.bridal-option p,
+.bridal li {
+  max-width: 36rem;
+}
+
+.bridal ul {
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.bridal form {
+  margin-top: 3rem;
+  max-width: 36rem;
+}
+
+.bridal label {
+  display: block;
+  margin-top: 1.1rem;
+}
+
+.bridal input[type="text"],
+.bridal input[type="email"],
+.bridal input[type="tel"],
+.bridal input[type="date"],
+.bridal textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--plum);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.55rem 0;
+}
+
+.bridal-choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  border-top: 1px solid rgba(67, 42, 56, 0.35);
+  padding: 0.7rem 0;
+}
+
+.bridal button {
+  margin-top: 1.6rem;
+  border: 0;
+  background: var(--plum);
+  color: var(--rose);
+  padding: 0.8rem 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
 .front-drop > * {

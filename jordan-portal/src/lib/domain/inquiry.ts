@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { newId } from "@/lib/ids";
+import { WEDDING_PACKAGES } from "@/lib/rules";
 import type { Database, WeddingDetails } from "@/lib/types";
 import { DomainError } from "./errors";
 import { pushAudit } from "./records";
@@ -26,6 +27,48 @@ const inquirySchema = z.object({
 });
 
 export type InquiryInput = z.infer<typeof inquirySchema>;
+
+const bridalSchema = z.object({
+  fullName: z.string().trim().min(1).max(120),
+  email: z.email().max(160),
+  phone: z.string().trim().min(7).max(40),
+  weddingDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  dateConfirmed: z.enum(["yes", "no"]),
+  packageId: z.string().trim().min(1),
+  note: z.string().trim().max(2000).optional().default(""),
+});
+
+/** One bridal inquiry. No party, no add-ons, no budget. */
+export function parseBridalInquiry(
+  input: Record<string, string | undefined>,
+): InquiryInput {
+  const parsed = bridalSchema.safeParse(input);
+  if (!parsed.success) {
+    throw new DomainError("Check the inquiry form and try again.");
+  }
+  const choice = WEDDING_PACKAGES.find((item) => item.id === parsed.data.packageId);
+  if (!choice) throw new DomainError("Choose a wedding option.");
+  return {
+    fullName: parsed.data.fullName,
+    email: parsed.data.email,
+    phone: parsed.data.phone,
+    weddingDate: parsed.data.weddingDate,
+    dateConfirmed: parsed.data.dateConfirmed,
+    venue: "",
+    city: "",
+    gettingReadyLocation: "",
+    readyByTime: "",
+    services: "hair",
+    party: "bride_only",
+    brideCount: "",
+    partyCount: "",
+    fullJourney: choice.id === "flowe-bride" ? "yes" : "no",
+    otherEvents: [choice.name, parsed.data.note].filter(Boolean).join(". "),
+    travel: "",
+    investmentRange: "",
+    referralSource: choice.name,
+  };
+}
 
 export function parseInquiry(
   input: Record<string, string | undefined>,

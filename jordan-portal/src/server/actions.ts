@@ -9,7 +9,7 @@ import { signMagicLink } from "@/lib/demo/token";
 import { readDemoDb, safeUploadPath, updateDemoDb } from "@/lib/demo/store";
 import { publishReleaseBatch } from "@/lib/domain/availability";
 import { DomainError } from "@/lib/domain/errors";
-import { createWeddingInquiry, parseInquiry } from "@/lib/domain/inquiry";
+import { createWeddingInquiry, parseBridalInquiry, parseInquiry } from "@/lib/domain/inquiry";
 import {
   addAsset,
   addCommitment,
@@ -151,6 +151,32 @@ export async function submitInquiry(formData: FormData): Promise<void> {
   const inquiryPath = next ?? "/weddings";
   if (message) redirect(`${inquiryPath}?error=${encodeURIComponent(message)}`);
   redirect(next ? `${next}/received` : "/weddings/received");
+}
+
+export async function submitBridalInquiry(formData: FormData): Promise<void> {
+  let message: string | null = null;
+  try {
+    assertDemo();
+    await updateDemoDb((db) => {
+      createWeddingInquiry(
+        db,
+        parseBridalInquiry({
+          fullName: String(formData.get("fullName") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          phone: String(formData.get("phone") ?? ""),
+          weddingDate: String(formData.get("weddingDate") ?? ""),
+          dateConfirmed: String(formData.get("dateConfirmed") ?? ""),
+          packageId: String(formData.get("packageId") ?? ""),
+          note: String(formData.get("note") ?? ""),
+        }),
+        new Date().toISOString(),
+      );
+    });
+  } catch (error) {
+    message = error instanceof Error ? error.message : "Could not save the inquiry.";
+  }
+  if (message) redirect(`/weddings?error=${encodeURIComponent(message)}`);
+  redirect("/weddings/received");
 }
 
 export async function saveIntakeAction(formData: FormData): Promise<void> {

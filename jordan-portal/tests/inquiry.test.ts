@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createWeddingInquiry, parseInquiry } from "@/lib/domain/inquiry";
+import { createWeddingInquiry, parseBridalInquiry, parseInquiry } from "@/lib/domain/inquiry";
 import { cloneSeed, STUDIO_NOW_ISO } from "./helpers";
 
 const valid = {
@@ -41,5 +41,29 @@ describe("wedding inquiries", () => {
     expect(db.wedding_details.some((item) => item.project_id === created.projectId)).toBe(
       true,
     );
+  });
+
+  it("stores a bridal inquiry as one option and does not reserve a date", () => {
+    const db = cloneSeed();
+    const before = db.appointments.length;
+    const parsed = parseBridalInquiry({
+      fullName: "Avery Guest",
+      email: "avery.guest@example.com",
+      phone: "(713) 555-0144",
+      weddingDate: "2027-10-02",
+      dateConfirmed: "yes",
+      packageId: "preparation",
+      note: "I have a day-of stylist.",
+    });
+    const created = createWeddingInquiry(db, parsed, STUDIO_NOW_ISO);
+    const details = db.wedding_details.find((item) => item.project_id === created.projectId);
+    expect(details).toMatchObject({
+      party: "bride_only",
+      services: "hair",
+      referral_source: "The Wedding Preparation",
+      investment_range_note: "",
+    });
+    expect(details?.other_events).toContain("day-of stylist");
+    expect(db.appointments).toHaveLength(before);
   });
 });

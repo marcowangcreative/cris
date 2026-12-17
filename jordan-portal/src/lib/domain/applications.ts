@@ -19,7 +19,6 @@ const SERVICES: ApplicationService[] = [
   "blonding",
   "extensions",
   "color_correction",
-  "wedding",
   "advice",
 ];
 const BANDS: InvestmentBand[] = [
@@ -36,7 +35,6 @@ export const SERVICE_LABEL: Record<ApplicationService, string> = {
   blonding: "Blonding",
   extensions: "Extensions",
   color_correction: "Color correction",
-  wedding: "Wedding",
   advice: "Jordan's advice",
 };
 

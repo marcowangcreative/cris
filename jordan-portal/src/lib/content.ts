@@ -1,8 +1,8 @@
 import { formatUsd } from "@/lib/format";
-import { minimumDepositCents, RULES } from "@/lib/rules";
+import { minimumDepositCents, RULES, WEDDING_PACKAGES, WEDDINGS_CONFIRMED } from "@/lib/rules";
 
 export const WEDDING_INTRO =
-  "Two ways to prepare for the wedding day. There is no bridal party price. An inquiry does not reserve a date.";
+  "Two all-inclusive ways to prepare for the wedding day. No add-ons. One bride, no bridal party. An inquiry does not reserve a date.";
 
 export const publicCopy = {
   minimum: formatUsd(RULES.transformationMinimumCents),
@@ -19,8 +19,13 @@ export const publicCopy = {
     "Placeholder. Aftercare is not published yet. Nothing here is a care plan.",
   unsuitableConsult:
     "Placeholder. What happens when a consultation shows the service is not a fit is an open owner decision.",
-  bridalPricing:
-    "The Wedding Preparation is $2,250, with a $1,125 deposit. The FLOWE Bride is $3,400, with a $1,700 deposit. There is no bridal party price.",
+  bridalPricing: [
+    WEDDING_PACKAGES.map((item) => `${item.name} is ${formatUsd(item.cents)}`).join(". "),
+    WEDDINGS_CONFIRMED
+      ? "These tiers are confirmed."
+      : "These tiers are proposed and not confirmed.",
+    "There are no add-ons.",
+  ].join(" "),
 };
 
 export const WEEKDAY_LABELS = [

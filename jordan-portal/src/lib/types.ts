@@ -246,7 +246,6 @@ export type ApplicationService =
   | "blonding"
   | "extensions"
   | "color_correction"
-  | "wedding"
   | "advice";
 
 export type InvestmentBand =

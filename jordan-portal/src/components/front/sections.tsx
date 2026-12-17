@@ -1,12 +1,6 @@
 import { frontCopy } from "@/components/front/copy";
 import { formatUsd } from "@/lib/format";
-import {
-  DAY_TIERS,
-  EXTENSIONS,
-  RULES,
-  WEDDING_PACKAGES,
-  depositOnCancel,
-} from "@/lib/rules";
+import { SESSIONS, RULES, depositOnCancel, depositVoice } from "@/lib/rules";
 
 const ratePhotos = [
   "/images/after-1600.webp",
@@ -21,8 +15,9 @@ export function Hero({ onBook }: { onBook: () => void }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/images/hero-1600.webp" alt="Portrait of long dark hair" />
       <nav className="hero-nav" aria-label="Studio">
-        <a href="#rates">{frontCopy.nav.rates}</a>
+        <a href="#rates">{frontCopy.nav.sessions}</a>
         <a href="#day">{frontCopy.nav.day}</a>
+        <a href="/weddings">{frontCopy.nav.weddings}</a>
         <button type="button" onClick={onBook}>
           {frontCopy.nav.book}
         </button>
@@ -35,7 +30,7 @@ export function Hero({ onBook }: { onBook: () => void }) {
   );
 }
 
-/** Slot for a note from Jordan. Pass `note` when a direction brings its own intro. */
+/** Slot for a note from Jordan. Pass `note` when her wording changes. */
 export function PersonalIntro({
   title = frontCopy.intro.title,
   note = frontCopy.intro.note,
@@ -55,15 +50,17 @@ export function PersonalIntro({
 
 export function Rates() {
   return (
-    <section className="rates" id="rates" aria-label="Rates">
-      {DAY_TIERS.map((tier, index) => (
-        <a className="rate" href="/book" key={tier.id}>
-          <strong>{formatUsd(tier.cents)}</strong>
+    <section className="rates" id="rates" aria-label="Sessions">
+      <p>Starting prices. I choose the session.</p>
+      {SESSIONS.map((session, index) => (
+        <a className="rate" href="/book" key={session.id}>
+          <strong>{formatUsd(session.cents)}</strong>
           <span>
-            {tier.hours}. Deposit {formatUsd(tier.depositCents)}.
+            {session.name}
+            {session.note ? `. ${session.note}` : ""}
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={ratePhotos[index] ?? ratePhotos[0]} alt="" />
+          <img src={ratePhotos[index % ratePhotos.length]} alt="" />
         </a>
       ))}
     </section>
@@ -71,24 +68,25 @@ export function Rates() {
 }
 
 export function Stories() {
+  const disposition = depositOnCancel();
   return (
     <section className="story">
-      <h2>{frontCopy.extensionsTitle}</h2>
+      <h2>Before the day</h2>
+      <p>{frontCopy.consultation}</p>
+      <p>{depositVoice()}</p>
       <p>
-        K-tips from {formatUsd(EXTENSIONS.kTipsFromCents)}. A full head is{" "}
-        {formatUsd(EXTENSIONS.fullHeadCents)}.
+        {frontCopy.cancellationLead} {RULES.cancellationNoticeWeeks} weeks&apos; notice to change it.
+        {disposition === "undecided"
+          ? " Whether the deposit is forfeited or moved to another day is not set yet."
+          : disposition === "forfeit"
+            ? " The deposit is forfeited."
+            : " The deposit can move to another day."}
       </p>
+      <h2>Weddings</h2>
       <p>
-        The extension consult is a separate {formatUsd(EXTENSIONS.consultDepositCents)} deposit.
-        It is not returned, and it is credited toward the booking deposit.
+        {frontCopy.weddingsPointer}{" "}
+        <a href="/weddings">Read the bridal options.</a>
       </p>
-      <h2>{frontCopy.weddingsTitle}</h2>
-      {WEDDING_PACKAGES.map((item) => (
-        <p key={item.name}>
-          {item.name}, {formatUsd(item.cents)}. Deposit {formatUsd(item.depositCents)}.
-        </p>
-      ))}
-      <p>{frontCopy.noBridalParty}</p>
       <h2>{frontCopy.atHomeTitle}</h2>
       <p>{frontCopy.atHome}</p>
     </section>
@@ -96,22 +94,15 @@ export function Stories() {
 }
 
 export function StudioFooter() {
-  const disposition = depositOnCancel();
   return (
     <footer className="foot">
       <p>
         {RULES.studioAddress}. {RULES.neighborhood}.
       </p>
       <p>
-        Six weeks&apos; notice to change a day.
-        {disposition === "undecided"
-          ? " Whether the deposit is forfeited or moved to another day is not set yet."
-          : disposition === "forfeit"
-            ? " The deposit is forfeited."
-            : " The deposit can move to another day."}
-      </p>
-      <p>
         <a href="/book">Book</a>
+        {" · "}
+        <a href="/weddings">Weddings</a>
         {" · "}
         <a href="/desk">Desk</a>
       </p>

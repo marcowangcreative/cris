@@ -8,27 +8,34 @@ import {
 import { bookingProvider, calendlyBookingProvider, boulevardBookingProvider } from "@/lib/booking/provider";
 import {
   bookingDepositAfterConsult,
-  DAY_TIERS,
   depositForTotal,
   depositOnCancel,
+  depositVoice,
   HOURLY_OVERAGE_CENTS,
   minimumDepositCents,
-  PRICING,
   RULES,
+  SESSIONS,
   sixToSevenHourCents,
+  WEDDING_ADDONS,
+  WEDDING_PACKAGES,
+  WEDDINGS_CONFIRMED,
 } from "@/lib/rules";
 import { cloneSeed } from "./helpers";
 
 describe("deposit config", () => {
   it("charges half of each published tier and credits an extension consult", () => {
     expect(RULES.deposit).toEqual({ mode: "percent", percent: 50 });
-    expect(DAY_TIERS.map((tier) => tier.cents)).toEqual([70_000, 110_000, 225_000]);
-    expect(DAY_TIERS.every((tier) => tier.depositCents === depositForTotal(tier.cents))).toBe(
+    expect(SESSIONS.map((session) => session.cents)).toEqual([70_000, 140_000, 230_000, 340_000]);
+    expect(SESSIONS.map((session) => session.name)).toContain("The Edit");
+    expect(SESSIONS.find((session) => session.id === "edit")?.note).toMatch(/subtle density/i);
+    expect(JSON.stringify(SESSIONS)).not.toMatch(/hour|pack limit|Subtle density only/i);
+    expect(SESSIONS.every((session) => session.depositCents === depositForTotal(session.cents))).toBe(
       true,
     );
-    expect(PRICING.dayTiers.filter((tier) => tier.cents == null).map((tier) => tier.lengthHours)).toEqual([
-      6, 7,
-    ]);
+    expect(depositVoice()).toMatch(/half/);
+    expect(WEDDINGS_CONFIRMED).toBe(false);
+    expect(WEDDING_ADDONS).toEqual([]);
+    expect(WEDDING_PACKAGES.map((item) => item.cents)).toEqual([225_000, 340_000]);
     expect(HOURLY_OVERAGE_CENTS).toBeNull();
     expect(minimumDepositCents()).toBe(35_000);
     expect(depositForTotal(110_000)).toBe(55_000);

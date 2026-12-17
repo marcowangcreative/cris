@@ -1,10 +1,11 @@
-import { Photo } from "@/components/collage";
-import { SiteFrame } from "@/components/site-frame";
-import { Flash } from "@/components/ui";
-import { WeddingForm } from "@/components/wedding-form";
+import { BridalInquiry } from "@/components/front/bridal-inquiry";
+import { frontCopy } from "@/components/front/copy";
+import { FrontFrame } from "@/components/front/frame";
+import { formatUsd } from "@/lib/format";
 import { publicCopy } from "@/lib/content";
+import { WEDDING_ADDONS, WEDDING_PACKAGES, WEDDINGS_CONFIRMED } from "@/lib/rules";
 
-export const metadata = { title: "Weddings & Bridal" };
+export const metadata = { title: "Weddings" };
 
 export default async function WeddingsPage({
   searchParams,
@@ -13,25 +14,41 @@ export default async function WeddingsPage({
 }) {
   const query = await searchParams;
   return (
-    <SiteFrame>
-      <article className="mx-auto w-full max-w-6xl px-6 py-8">
-        <div className="grid items-end md:grid-cols-2">
-          <div className="order-2 px-0 py-10 md:order-1 md:py-16 md:pr-12">
-            <h1 className="text-[32px] leading-[1.15] tracking-[0.08em] md:text-[48px] md:tracking-[0.1em]">
-              Weddings & Bridal
-            </h1>
-            <p className="mt-6 max-w-md text-[14px] leading-[20px]">{publicCopy.weddingIntro}</p>
-          </div>
-          <Photo name="gown" className="order-1 aspect-[4/5] md:order-2 md:aspect-auto md:min-h-[560px]" />
-        </div>
-        <p className="mt-10 max-w-2xl text-sm leading-6 text-stone">{publicCopy.bridalPricing}</p>
-        <div className="mt-8">
-          <Flash error={query.error} />
-        </div>
-        <div className="mt-12 border-t border-line pt-12">
-          <WeddingForm />
-        </div>
+    <FrontFrame>
+      <article className="bridal">
+        <nav className="bridal-nav" aria-label="Studio">
+          <a href="/">Jordan Wang</a>
+          <a href="/#rates">Sessions</a>
+          <a href="/book">Book</a>
+        </nav>
+        <h1>Weddings</h1>
+        <p className="bridal-lead">{publicCopy.weddingIntro}</p>
+        {WEDDINGS_CONFIRMED ? null : <p className="bridal-lead">{frontCopy.weddingPending}</p>}
+        {WEDDING_PACKAGES.map((item) => (
+          <section className="bridal-option" key={item.id}>
+            <h2>{item.name}</h2>
+            <p>{formatUsd(item.cents)}</p>
+            <p>{item.forWhom}</p>
+            <ul>
+              {item.includes.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {WEDDING_ADDONS.length > 0 ? (
+          <section className="bridal-option">
+            <h2>Add-ons</h2>
+            <ul>
+              {WEDDING_ADDONS.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {query.error ? <p className="front-error">{query.error}</p> : null}
+        <BridalInquiry />
       </article>
-    </SiteFrame>
+    </FrontFrame>
   );
 }

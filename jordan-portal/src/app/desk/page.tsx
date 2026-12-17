@@ -67,16 +67,16 @@ export default async function DeskPage({
                           <textarea
                             name="recommendation"
                             rows={2}
-                            defaultValue="A gloss and a cut, about four hours."
+                            defaultValue="The Edit, with subtle density."
                           />
                         </label>
                         <label>
                           Low dollars
-                          <input name="priceLow" defaultValue="1100" />
+                          <input name="priceLow" defaultValue="700" />
                         </label>
                         <label>
                           High dollars
-                          <input name="priceHigh" defaultValue="1100" />
+                          <input name="priceHigh" defaultValue="700" />
                         </label>
                         <label>
                           Hours

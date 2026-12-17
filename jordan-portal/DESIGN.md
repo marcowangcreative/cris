@@ -1,6 +1,6 @@
 # Design notes
 
-The current front door (`/` and `/book`) is a full-bleed portrait with the wordmark JORDAN WANG in Instrument Serif and the line HOUSTON, TEXAS & WORLDWIDE in Work Sans Light. Muted denim holds “A Day with Jordan.” Deep teal holds the rates, the booking panel, and the footer. Warm brown holds extensions, weddings, and at-home kits. Published day rates are $700, $1,100, and $2,250, each with a 50% deposit. There is no public calendar.
+The current front door (`/` and `/book`) is a full-bleed black-and-white portrait with the wordmark JORDAN WANG in Instrument Serif and the line HOUSTON, TEXAS & WORLDWIDE in Work Sans Light. Dusty rose `#E2C4CC` holds the intro. Deep plum `#432A38` holds the sessions, the booking panel, and the footer. Muted mauve `#765662` is the large heading color on rose. Four sessions start at $700, $1,400, $2,300, and $3,400. Hours and pack limits are not shown. Weddings are a separate page. There is no public calendar.
 
 The notes below are earlier studies (Atelier, Apothecary, Editorial, Maison). They are not the current front door.
 

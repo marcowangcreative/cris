@@ -1,29 +1,37 @@
 /**
- * Copy and section order for the / and /book front door.
- *
- * Marco has not chosen among three private directions:
- * 01 a personal note beside the portrait, 02 teal rates with a photo on hover,
- * 03 a lookbook scroll through appointments, extensions, weddings, and kits.
- * The suggestion on the table is 03 plus the intro from 01.
- * Swap `frontSectionOrder` and `frontCopy.intro` when he picks. Rates stay in src/lib/rules.ts.
+ * Copy and section order for the front door.
+ * Session prices stay in src/lib/rules.ts. This file is the voice and the order.
  */
 export const frontSectionOrder = ["hero", "intro", "rates", "stories", "footer"] as const;
 
 export type FrontSectionId = (typeof frontSectionOrder)[number];
 
+export const applicationInterests = [
+  ["transformational_cut", "A cut"],
+  ["dimensional_color", "Color"],
+  ["blonding", "Blonding"],
+  ["extensions", "Extensions"],
+  ["color_correction", "Color correction"],
+  ["advice", "Your advice"],
+] as const;
+
 export const frontCopy = {
   wordmark: "JORDAN WANG",
   tagline: "Houston, Texas & worldwide",
-  nav: { rates: "Rates", day: "A day", book: "Book" },
+  nav: { sessions: "Sessions", day: "A day", weddings: "Weddings", book: "Book" },
   intro: {
-    title: "A Day with Jordan",
-    note: "I keep the day for one person. We start in the morning in Oak Forest and I stay until the hair is finished.",
+    title: "One guest a day",
+    note: "I see one guest a day. We start in the morning in Oak Forest, and I stay until the hair is finished. You tell me what you want changed. I choose the session.",
   },
-  extensionsTitle: "Extensions",
-  weddingsTitle: "Weddings",
+  consultation:
+    "There is no consultation fee. Your application is how I see the hair. I write back with the session and a time.",
+  cancellationLead: "The day is yours alone. Give me",
+  weddingsPointer: "Weddings are a separate inquiry.",
   atHomeTitle: "At home",
   atHome:
     "Color kits for regulars are made to order and picked up on Wednesday. The price is not set.",
-  noBridalParty: "There is no bridal party price.",
   demo: "Demo studio. Fictional clients. No live payments or email.",
+  weddingPending:
+    "These two options are a proposal. Marco has not confirmed them. There are no add-ons.",
+  weddingInquire: "Inquire",
 } as const;

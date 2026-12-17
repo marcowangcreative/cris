@@ -1,28 +1,10 @@
 "use client";
 
-import { frontCopy } from "@/components/front/copy";
+import { applicationInterests, frontCopy } from "@/components/front/copy";
 import { submitApplication } from "@/server/application-actions";
-import { formatUsd } from "@/lib/format";
-import { DAY_TIERS, EXTENSIONS, RULES, WEDDING_PACKAGES } from "@/lib/rules";
-
-const services = [
-  ["transformational_cut", "Transformational cut"],
-  ["dimensional_color", "Dimensional color"],
-  ["blonding", "Blonding"],
-  ["extensions", "Extensions"],
-  ["color_correction", "Color correction"],
-  ["wedding", "Wedding"],
-  ["advice", "Jordan's advice"],
-] as const;
+import { RULES, depositVoice } from "@/lib/rules";
 
 const steps = ["You", "Your hair", "Timing"] as const;
-const dayServices = new Set([
-  "transformational_cut",
-  "dimensional_color",
-  "blonding",
-  "color_correction",
-  "advice",
-]);
 
 export function BookingDrawer({
   open,
@@ -66,7 +48,8 @@ export function BookingDrawer({
       </div>
       <div hidden={step !== 1}>
         <fieldset>
-          {services.map(([value, label]) => (
+          <legend>What should I know about?</legend>
+          {applicationInterests.map(([value, label]) => (
             <label className="front-choice" key={value}>
               <input
                 type="checkbox"
@@ -113,31 +96,12 @@ export function BookingDrawer({
           Availability
           <textarea name="availability" required={step === 2} rows={3} />
         </label>
-        <div>
-          {picked.some((item) => dayServices.has(item))
-            ? DAY_TIERS.map((tier) => (
-                <p key={tier.id}>
-                  {formatUsd(tier.cents)} {tier.hours.toLowerCase()}. Confirm & pay{" "}
-                  {formatUsd(tier.depositCents)}.
-                </p>
-              ))
-            : null}
-          {picked.includes("extensions") ? (
-            <p>
-              K-tips from {formatUsd(EXTENSIONS.kTipsFromCents)}. Full head{" "}
-              {formatUsd(EXTENSIONS.fullHeadCents)}. Consult deposit{" "}
-              {formatUsd(EXTENSIONS.consultDepositCents)}, credited toward the booking deposit.
-            </p>
-          ) : null}
-          {picked.includes("wedding")
-            ? WEDDING_PACKAGES.map((item) => (
-                <p key={item.name}>
-                  {item.name}. Confirm & pay {formatUsd(item.depositCents)}.
-                </p>
-              ))
-            : null}
-          <p>Give {RULES.cancellationNoticeWeeks} weeks&apos; notice to change the day.</p>
-        </div>
+        <p>{frontCopy.consultation}</p>
+        <p>{depositVoice()}</p>
+        <p>
+          {frontCopy.cancellationLead} {RULES.cancellationNoticeWeeks} weeks&apos; notice to
+          change it.
+        </p>
       </div>
       <div className="front-steps">
         {step > 0 ? (

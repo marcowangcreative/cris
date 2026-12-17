@@ -11,7 +11,9 @@ import {
   DAY_TIERS,
   depositForTotal,
   depositOnCancel,
+  HOURLY_OVERAGE_CENTS,
   minimumDepositCents,
+  PRICING,
   RULES,
   sixToSevenHourCents,
 } from "@/lib/rules";
@@ -20,7 +22,14 @@ import { cloneSeed } from "./helpers";
 describe("deposit config", () => {
   it("charges half of each published tier and credits an extension consult", () => {
     expect(RULES.deposit).toEqual({ mode: "percent", percent: 50 });
-    expect(DAY_TIERS.map((tier) => tier.depositCents)).toEqual([35_000, 55_000, 112_500]);
+    expect(DAY_TIERS.map((tier) => tier.cents)).toEqual([70_000, 110_000, 225_000]);
+    expect(DAY_TIERS.every((tier) => tier.depositCents === depositForTotal(tier.cents))).toBe(
+      true,
+    );
+    expect(PRICING.dayTiers.filter((tier) => tier.cents == null).map((tier) => tier.lengthHours)).toEqual([
+      6, 7,
+    ]);
+    expect(HOURLY_OVERAGE_CENTS).toBeNull();
     expect(minimumDepositCents()).toBe(35_000);
     expect(depositForTotal(110_000)).toBe(55_000);
     expect(bookingDepositAfterConsult(55_000, 20_000)).toBe(35_000);

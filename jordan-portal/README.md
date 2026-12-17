@@ -4,7 +4,16 @@ Demo portal for a Houston studio (planned domain jordanwangco.com, timezone Amer
 
 Two journeys:
 
-- **Appointments begin at $700** (up to 3 hours), **$1,100** (up to 5 hours), and **$2,250** (8 hours and longer). The deposit is 50% ($350 / $550 / $1,125). A 6–7 hour price is not set. New clients apply at `/book`. There is no public calendar. The client path is this app plus Stripe. Google Calendar is for display and busy time only. Boulevard is not the client booking path.
+- **Appointments begin at $700** (up to 3 hours), **$1,100** (up to 5 hours), and **$2,250** (8 hours and longer). The deposit is 50% ($350 / $550 / $1,125). One client a day. Every rate, tier, and the deposit percent live in `src/lib/rules.ts` (`PRICING`). 6-hour and 7-hour prices are in that list with no amount, and hourly overage is unset. New clients apply at `/book`. There is no public calendar. The client path is this app plus Stripe. Google Calendar is for display and busy time only. Boulevard is not the client booking path.
+
+### Pending pricing decision
+
+Neither proposal below is approved. The live site still uses the 2027 rates above. One client per day is the constraint. ChatGPT’s read of the live rates is that they are inverted: $700 / 3h is about $233 an hour, $1,100 / 5h is about $220, and $2,250 / 8h is about $281, so the longer day is not cheaper per hour and the short day is the most exposed.
+
+- One-client-a-day proposal: 3h $950, 5h $1,500, 8h $2,250.
+- $250-an-hour proposal: 3h $750, 5h $1,250, 6h $1,500, 7h $1,750, 8h $2,250, then $250 an hour after that.
+
+Changing the live numbers is a one-file edit in `PRICING`. Filling in the 6h or 7h `cents`, or `hourlyOverageCents`, publishes them. Leave them null until Marco picks.
 - **Weddings & Bridal** are inquiry-only. An inquiry creates a wedding project and does not reserve a date. Bridal prices, inclusions, availability, and cancellation terms are placeholders until the owner decides them.
 
 Boulevard stays the system of record for retail SKUs and the final checkout. This portal plans the work: intake, uploads, proposals, and the studio desk.
@@ -80,7 +89,7 @@ New clients do not see a public calendar. They apply at `/book`. Returning clien
 
 To read live availability instead:
 
-1. Connect Stripe for the deposit and the remainder. Google Calendar is display and busy time only. Resend and Twilio are the mail and text path, and they are not connected here. Boulevard is not used for this booking flow. Whether it remains for other stylists, retail, and reporting is open. Set `BOOKING_PROVIDER=mock` for the demo. `SIX_SEVEN_HOUR_CENTS` is unset until a 6–7 hour price exists. `DEPOSIT_ON_CANCEL` is `forfeit` or `transfer`; unset means that choice is still open. Six weeks' notice is the rule either way.
+1. Connect Stripe for the deposit and the remainder. Google Calendar is display and busy time only. Resend and Twilio are the mail and text path, and they are not connected here. Boulevard is not used for this booking flow. Whether it remains for other stylists, retail, and reporting is open. Set `BOOKING_PROVIDER=mock` for the demo. A 6-hour or 7-hour price is a `cents` value on that tier in `PRICING`, not a separate file. `DEPOSIT_ON_CANCEL` is `forfeit` or `transfer`; unset means that choice is still open. Six weeks' notice is the rule either way.
 2. Set `CALENDLY_EVENT_TYPE_URI` to that event type’s API URI (`https://api.calendly.com/event_types/...`).
 3. Set `CALENDLY_TOKEN` to a personal access token. Keep it server-only. Do not commit it, and do not put it in a `NEXT_PUBLIC_` variable.
 4. Set `NEXT_PUBLIC_CALENDLY_TRANSFORMATION_URL` to the same event’s public link.

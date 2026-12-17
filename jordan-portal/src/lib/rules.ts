@@ -9,30 +9,40 @@ export type DepositRule =
 
 export type DepositDisposition = "forfeit" | "transfer" | "undecided";
 
-/** Published day tiers. Nothing under $700. */
-export const DAY_TIERS = [
-  { id: "three", hours: "Up to 3 hours", cents: 70_000, depositCents: 35_000 },
-  { id: "five", hours: "Up to 5 hours", cents: 110_000, depositCents: 55_000 },
-  { id: "eight", hours: "8 hours and longer", cents: 225_000, depositCents: 112_500 },
-] as const;
-
-export const WEDDING_PACKAGES = [
-  { name: "The Wedding Preparation", cents: 225_000, depositCents: 112_500 },
-  { name: "The FLOWE Bride", cents: 340_000, depositCents: 170_000 },
-] as const;
-
-export const EXTENSIONS = {
-  kTipsFromCents: 120_000,
-  fullHeadCents: 340_000,
-  consultDepositCents: 20_000,
+/**
+ * Every published and pending rate lives here. Deposits are not typed a second
+ * time: they are this percent of the tier. A null price is not shown.
+ * One client per day. 6h and 7h, and any hourly overage, are unset.
+ */
+export const PRICING = {
+  deposit: { mode: "percent", percent: 50 } as DepositRule,
+  /** Extra hours past the longest published tier. Null until a rate is chosen. */
+  hourlyOverageCents: null as number | null,
+  dayTiers: [
+    { id: "three", lengthHours: 3, label: "Up to 3 hours", cents: 70_000 as number | null },
+    { id: "five", lengthHours: 5, label: "Up to 5 hours", cents: 110_000 as number | null },
+    { id: "six", lengthHours: 6, label: "6 hours", cents: null },
+    { id: "seven", lengthHours: 7, label: "7 hours", cents: null },
+    { id: "eight", lengthHours: 8, label: "8 hours and longer", cents: 225_000 as number | null },
+  ],
+  weddings: [
+    { name: "The Wedding Preparation", cents: 225_000 },
+    { name: "The FLOWE Bride", cents: 340_000 },
+  ],
+  extensions: {
+    kTipsFromCents: 120_000,
+    fullHeadCents: 340_000,
+    consultDepositCents: 20_000,
+  },
 } as const;
 
 /** Confirmed studio rules. Environment variables cannot lower the minimum. */
 export const RULES = {
   timezone: "America/Chicago",
-  transformationMinimumCents: 70_000,
-  deposit: { mode: "percent", percent: 50 } as DepositRule,
-  extensionConsultDepositCents: EXTENSIONS.consultDepositCents,
+  /** Same number as the first priced day tier. Do not set a second minimum here. */
+  transformationMinimumCents: PRICING.dayTiers[0].cents ?? 0,
+  deposit: PRICING.deposit,
+  extensionConsultDepositCents: PRICING.extensions.consultDepositCents,
   responseHours: 24,
   offerExpiryHours: 24,
   slotsOfferedMin: 2,
@@ -52,13 +62,12 @@ export const RULES = {
   externalDepositLabel: "Stripe reservation deposit",
 } as const;
 
-/** 6–7 hour appointments have no published price until this is set to a whole-cent amount at or above $700. */
+/** Null while either the 6h or 7h tier in PRICING.dayTiers has no price. */
 export function sixToSevenHourCents(): number | null {
-  const raw = process.env.SIX_SEVEN_HOUR_CENTS;
-  if (!raw) return null;
-  const value = Number(raw);
-  if (!Number.isInteger(value) || value < RULES.transformationMinimumCents) return null;
-  return value;
+  const six = PRICING.dayTiers.find((tier) => tier.lengthHours === 6)?.cents ?? null;
+  const seven = PRICING.dayTiers.find((tier) => tier.lengthHours === 7)?.cents ?? null;
+  if (six == null || seven == null) return null;
+  return six;
 }
 
 export function depositOnCancel(): DepositDisposition {
@@ -77,13 +86,44 @@ export function bookingDepositAfterConsult(
 
 export function depositForTotal(
   totalCents: number,
-  rule: DepositRule = RULES.deposit,
+  rule: DepositRule = PRICING.deposit,
 ): number {
   if (!Number.isInteger(totalCents) || totalCents < 0) {
     throw new Error("A deposit needs a whole-cent total.");
   }
   if (rule.mode === "flat") return rule.cents;
   return Math.round((totalCents * rule.percent) / 100);
+}
+
+function priced<T extends { cents: number | null }>(
+  tier: T,
+): tier is T & { cents: number } {
+  return tier.cents != null;
+}
+
+/** Day lengths with a price. 6h and 7h stay off this list while their cents are null. */
+export const DAY_TIERS = PRICING.dayTiers.filter(priced).map((tier) => ({
+  id: tier.id,
+  lengthHours: tier.lengthHours,
+  hours: tier.label,
+  cents: tier.cents,
+  depositCents: depositForTotal(tier.cents),
+}));
+
+export const WEDDING_PACKAGES = PRICING.weddings.map((item) => ({
+  name: item.name,
+  cents: item.cents,
+  depositCents: depositForTotal(item.cents),
+}));
+
+export const EXTENSIONS = PRICING.extensions;
+
+export const HOURLY_OVERAGE_CENTS = PRICING.hourlyOverageCents;
+
+/** Extra hours after the longest published day, once an overage rate exists. */
+export function overageCents(extraHours: number): number | null {
+  if (HOURLY_OVERAGE_CENTS == null || extraHours <= 0) return null;
+  return HOURLY_OVERAGE_CENTS * extraHours;
 }
 
 /** Deposit on the published minimum, used when a total is not agreed yet. */

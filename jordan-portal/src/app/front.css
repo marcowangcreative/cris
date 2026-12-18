@@ -1,0 +1,451 @@
+.front {
+  --rose: #e2c4cc;
+  --mauve: #765662;
+  --plum: #432a38;
+  --denim: var(--rose);
+  --denim-light: var(--rose);
+  --brown: var(--plum);
+  --brown-paper: var(--rose);
+  --teal: var(--plum);
+  --teal-ink: var(--rose);
+  min-height: 100vh;
+  background: var(--rose);
+  color: #1a1a1a;
+  font-family: var(--font-work), "Work Sans", Helvetica, sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.front h1,
+.front h2,
+.front h3,
+.front .wordmark {
+  font-family: var(--font-display), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 0.9;
+  text-transform: none;
+}
+
+.front a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.front button,
+.front input,
+.front textarea {
+  font: inherit;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: #1c1c1c;
+  color: #f4f1ec;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.hero-nav {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  padding: 1.4rem 1.5rem;
+  color: var(--teal-ink);
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-nav button {
+  border: 0;
+  background: var(--teal);
+  color: var(--teal-ink);
+  padding: 0.7rem 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hero-lockup {
+  position: absolute;
+  z-index: 2;
+  right: 8vw;
+  bottom: 8vh;
+  left: 6vw;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  color: #f7f4ef;
+}
+
+.tagline {
+  margin: 0.8rem 0 0;
+  color: #f7f4ef;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.day {
+  background: var(--rose);
+  color: var(--plum);
+  padding: 18vh 8vw;
+}
+
+.day h2 {
+  margin: 0;
+  max-width: 10ch;
+  color: var(--mauve);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.day p {
+  max-width: 32rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.15rem;
+}
+
+.rates {
+  background: var(--teal);
+  color: var(--teal-ink);
+  padding: 12vh 6vw 8vh;
+}
+
+.rates > p {
+  margin: 0 0 2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rate {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(8rem, 18rem) 1fr;
+  gap: 1rem;
+  align-items: end;
+  border-top: 1px solid rgba(244, 247, 246, 0.45);
+  padding: 1.6rem 0;
+}
+
+.rate strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+}
+
+.rate span {
+  padding-bottom: 0.7rem;
+}
+
+.rate img {
+  position: absolute;
+  right: 0;
+  bottom: 1rem;
+  width: min(16rem, 34vw);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.rate:hover img,
+.rate:focus-within img {
+  opacity: 1;
+}
+
+.story {
+  background: var(--brown-paper);
+  color: var(--brown);
+  padding: 14vh 8vw;
+}
+
+.story h2 {
+  margin: 2.5rem 0 0.6rem;
+  color: var(--mauve);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+}
+
+.story h2:first-child {
+  margin-top: 0;
+}
+
+.story p {
+  max-width: 36rem;
+  margin: 0.4rem 0;
+}
+
+.foot {
+  background: var(--teal);
+  color: var(--teal-ink);
+  padding: 4rem 8vw 3rem;
+}
+
+.foot p {
+  max-width: 36rem;
+}
+
+.front-drawer {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(32rem, 100%);
+  overflow: auto;
+  background: var(--teal);
+  color: var(--teal-ink);
+  padding: 1.4rem 1.3rem 3rem;
+  transform: translateX(100%);
+  transition: transform 0.45s ease;
+}
+
+.front-drawer.is-open {
+  transform: none;
+}
+
+.front-drawer h2 {
+  margin: 0.35rem 0 0.4rem;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.front-drawer h3 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.front-choice.is-on {
+  background: rgba(226, 196, 204, 0.16);
+}
+
+.front-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.front-preview img {
+  width: 4.5rem;
+  height: 6rem;
+  object-fit: cover;
+}
+
+.front-review section {
+  margin-top: 1.4rem;
+  border-top: 1px solid rgba(226, 196, 204, 0.45);
+  padding-top: 1rem;
+}
+
+.front-review button {
+  margin-top: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.front-drawer label {
+  display: block;
+  margin-top: 1rem;
+}
+
+.front-drawer input[type="text"],
+.front-drawer input[type="email"],
+.front-drawer input[type="tel"],
+.front-drawer textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--teal-ink);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.55rem 0;
+}
+
+.front-choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  border-top: 1px solid rgba(244, 247, 246, 0.35);
+  padding: 0.7rem 0;
+}
+
+.front-choice input {
+  width: auto;
+  accent-color: var(--denim-light);
+}
+
+.front-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.front-steps button,
+.hero-nav button {
+  border-radius: 0;
+}
+
+.front-steps button {
+  border: 1px solid var(--teal-ink);
+  background: transparent;
+  color: inherit;
+  padding: 0.75rem 0.9rem;
+  cursor: pointer;
+}
+
+.front-error {
+  color: #fff;
+}
+
+.bridal .front-error {
+  color: var(--plum);
+}
+
+.bridal {
+  background: var(--rose);
+  color: var(--plum);
+  padding: 4rem 8vw 6rem;
+}
+
+.bridal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 8vh;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bridal h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(3.2rem, 8vw, 6rem);
+}
+
+.bridal-lead {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+}
+
+.bridal-option {
+  border-top: 1px solid var(--plum);
+  margin-top: 2.5rem;
+  padding-top: 1.4rem;
+}
+
+.bridal-option h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.bridal-option p,
+.bridal li {
+  max-width: 36rem;
+}
+
+.bridal ul {
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.bridal form {
+  margin-top: 3rem;
+  max-width: 36rem;
+}
+
+.bridal label {
+  display: block;
+  margin-top: 1.1rem;
+}
+
+.bridal input[type="text"],
+.bridal input[type="email"],
+.bridal input[type="tel"],
+.bridal input[type="date"],
+.bridal textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--plum);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.55rem 0;
+}
+
+.bridal-choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  border-top: 1px solid rgba(67, 42, 56, 0.35);
+  padding: 0.7rem 0;
+}
+
+.bridal button {
+  margin-top: 1.6rem;
+  border: 0;
+  background: var(--plum);
+  color: var(--rose);
+  padding: 0.8rem 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.front-drop > * {
+  animation: front-drop 0.8s ease both;
+}
+
+.front-drop > *:nth-child(2) { animation-delay: 0.12s; }
+.front-drop > *:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes front-drop {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front-drop > *,
+  .front-drawer,
+  .rate img {
+    animation: none;
+    transition: none;
+  }
+}

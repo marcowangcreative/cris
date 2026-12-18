@@ -5,14 +5,11 @@ Demo portal for a Houston studio (planned domain jordanwangco.com, timezone Amer
 Two journeys:
 
 - **One guest a day.** Four sessions start at **$700** (The Edit, and subtle density work is included), **$1,400**, **$2,300**, and **$3,400**. The public page does not show hours or pack limits. The deposit is 50% of the session Jordan offers. There is no consultation fee and no budget question on the application. Every rate, tier, and the deposit percent live in `src/lib/rules.ts` (`PRICING`). New clients apply at `/book`. There is no public calendar. The client path is this app plus Stripe. Google Calendar is for display and busy time only. Boulevard is not the client booking path.
-- **Weddings** are a separate page at `/weddings`, with their own inquiry and no add-ons. The two options below are a proposal. Marco has not confirmed them. An inquiry does not reserve a date.
+- **Weddings** are a separate page at `/weddings`. The offer is only two packages: The Wedding Preparation at **$2,250** and The FLOWE Bride at **$3,400**. There is no bridal party tier and no bridal party price. Half is due at booking and half when the work is finished. An inquiry does not reserve a date, and nothing is due to inquire.
 
-### Pending confirmation: wedding tiers
+### Pending: what the wedding packages include
 
-Not confirmed. Change them in `PRICING.weddings`, then set `weddingsConfirmed` to true.
-
-- The Wedding Preparation, $2,250. Everything before the wedding: bridal hair plan, color, shaping, extensions, treatments, brows, skincare, and a bridal preview. For a bride who brings her own stylist on the day.
-- The FLOWE Bride, $3,400. All of the above, plus Jordan styling the bride on the day. One bride. No bridal party.
+The two names, the two prices, the lack of a bridal party price, and the half-at-booking split are the offer. Jordan has not written what each package includes. The preparation-versus-wedding-day split was an interpretation, not her copy, and Marco did not confirm it. The page labels that list as a placeholder until her Weddings at FLOWE copy. Set `weddingInclusionsConfirmed` in `PRICING` when that copy is final.
 
 Boulevard stays the system of record for retail SKUs and the final checkout. This portal plans the work: intake, uploads, proposals, and the studio desk.
 

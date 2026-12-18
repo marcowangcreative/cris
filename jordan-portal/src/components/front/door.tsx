@@ -18,14 +18,6 @@ export function FrontDoor({
   sectionOrder?: readonly FrontSectionId[];
 }) {
   const [drawer, setDrawer] = useState(open || Boolean(error));
-  const [step, setStep] = useState(0);
-  const [picked, setPicked] = useState<string[]>([]);
-
-  function toggle(value: string) {
-    setPicked((current) =>
-      current.includes(value) ? current.filter((item) => item !== value) : [...current, value],
-    );
-  }
 
   const sections: Record<FrontSectionId, ReactNode> = {
     hero: <Hero onBook={() => setDrawer(true)} />,
@@ -45,16 +37,7 @@ export function FrontDoor({
             <div key={id}>{sections[id]}</div>
           ))}
       </div>
-      <BookingDrawer
-        open={drawer}
-        step={step}
-        picked={picked}
-        error={error}
-        onClose={() => setDrawer(false)}
-        onBack={() => setStep((value) => value - 1)}
-        onNext={() => setStep((value) => value + 1)}
-        onToggle={toggle}
-      />
+      <BookingDrawer open={drawer} error={error} onClose={() => setDrawer(false)} />
     </>
   );
 }

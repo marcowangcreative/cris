@@ -22,9 +22,28 @@ function assertDemo(): void {
   }
 }
 
-function fileName(value: FormDataEntryValue | null): string {
-  if (value instanceof File && value.size > 0) return value.name;
-  return "";
+function fileNames(formData: FormData, key: string): string {
+  return formData
+    .getAll(key)
+    .filter((entry): entry is File => entry instanceof File && entry.size > 0)
+    .map((file) => file.name)
+    .join(", ");
+}
+
+function hairStory(formData: FormData): string {
+  const parts = [
+    String(formData.get("currentHair") ?? "").trim(),
+    note("Color", formData.get("colorNote")),
+    note("Extensions", formData.get("extensionNote")),
+    note("Advice", formData.get("adviceNote")),
+    note("Inspiration", formData.get("inspirationNote")),
+  ].filter(Boolean);
+  return parts.join("\n\n");
+}
+
+function note(label: string, value: FormDataEntryValue | null): string {
+  const text = String(value ?? "").trim();
+  return text ? `${label}: ${text}` : "";
 }
 
 export async function submitApplication(formData: FormData): Promise<void> {
@@ -44,11 +63,11 @@ export async function submitApplication(formData: FormData): Promise<void> {
             cutLength: String(formData.get("cutLength") ?? ""),
             cutShape: String(formData.get("cutShape") ?? ""),
             cutStyling: String(formData.get("cutStyling") ?? ""),
-            currentHair: String(formData.get("currentHair") ?? ""),
+            currentHair: hairStory(formData),
             availability: String(formData.get("availability") ?? ""),
             investment: String(formData.get("investment") ?? ""),
-            hairPhotoName: fileName(formData.get("hairPhoto")),
-            inspirationPhotoName: fileName(formData.get("inspirationPhoto")),
+            hairPhotoName: fileNames(formData, "hairPhoto"),
+            inspirationPhotoName: fileNames(formData, "inspirationPhoto"),
           },
           new Date().toISOString(),
         ).id,

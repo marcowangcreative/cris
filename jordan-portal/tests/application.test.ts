@@ -17,8 +17,10 @@ import {
   SESSIONS,
   sixToSevenHourCents,
   WEDDING_ADDONS,
+  WEDDING_INCLUSIONS_CONFIRMED,
   WEDDING_PACKAGES,
   WEDDINGS_CONFIRMED,
+  weddingPaymentVoice,
 } from "@/lib/rules";
 import { cloneSeed } from "./helpers";
 
@@ -33,9 +35,16 @@ describe("deposit config", () => {
       true,
     );
     expect(depositVoice()).toMatch(/half/);
-    expect(WEDDINGS_CONFIRMED).toBe(false);
+    expect(WEDDINGS_CONFIRMED).toBe(true);
+    expect(WEDDING_INCLUSIONS_CONFIRMED).toBe(false);
+    expect(weddingPaymentVoice()).toMatch(/Half is due at booking/);
     expect(WEDDING_ADDONS).toEqual([]);
+    expect(WEDDING_PACKAGES.map((item) => item.name)).toEqual([
+      "The Wedding Preparation",
+      "The FLOWE Bride",
+    ]);
     expect(WEDDING_PACKAGES.map((item) => item.cents)).toEqual([225_000, 340_000]);
+    expect(WEDDING_PACKAGES.every((item) => item.inclusionsConfirmed === false)).toBe(true);
     expect(HOURLY_OVERAGE_CENTS).toBeNull();
     expect(minimumDepositCents()).toBe(35_000);
     expect(depositForTotal(110_000)).toBe(55_000);

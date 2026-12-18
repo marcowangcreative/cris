@@ -3,7 +3,12 @@ import { frontCopy } from "@/components/front/copy";
 import { FrontFrame } from "@/components/front/frame";
 import { formatUsd } from "@/lib/format";
 import { publicCopy } from "@/lib/content";
-import { WEDDING_ADDONS, WEDDING_PACKAGES, WEDDINGS_CONFIRMED } from "@/lib/rules";
+import {
+  WEDDING_ADDONS,
+  WEDDING_INCLUSIONS_CONFIRMED,
+  WEDDING_PACKAGES,
+  weddingPaymentVoice,
+} from "@/lib/rules";
 
 export const metadata = { title: "Weddings" };
 
@@ -13,6 +18,7 @@ export default async function WeddingsPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const query = await searchParams;
+  const payment = weddingPaymentVoice();
   return (
     <FrontFrame>
       <article className="bridal">
@@ -23,19 +29,29 @@ export default async function WeddingsPage({
         </nav>
         <h1>Weddings</h1>
         <p className="bridal-lead">{publicCopy.weddingIntro}</p>
-        {WEDDINGS_CONFIRMED ? null : <p className="bridal-lead">{frontCopy.weddingPending}</p>}
         {WEDDING_PACKAGES.map((item) => (
           <section className="bridal-option" key={item.id}>
             <h2>{item.name}</h2>
             <p>{formatUsd(item.cents)}</p>
-            <p>{item.forWhom}</p>
-            <ul>
-              {item.includes.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
+            <p>{payment}</p>
           </section>
         ))}
+        <section className="bridal-option">
+          <h2>What is included</h2>
+          <p>{frontCopy.weddingInclusions}</p>
+          {WEDDING_INCLUSIONS_CONFIRMED
+            ? null
+            : WEDDING_PACKAGES.map((item) => (
+                <div key={item.id}>
+                  <p>{item.name}</p>
+                  <ul>
+                    {item.includes.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+        </section>
         {WEDDING_ADDONS.length > 0 ? (
           <section className="bridal-option">
             <h2>Add-ons</h2>

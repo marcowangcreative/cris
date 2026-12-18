@@ -19,6 +19,7 @@
 
 .front h1,
 .front h2,
+.front h3,
 .front .wordmark {
   font-family: var(--font-display), "Instrument Serif", Georgia, serif;
   font-weight: 400;
@@ -222,8 +223,61 @@
 }
 
 .front-drawer h2 {
-  margin: 0.35rem 0 1rem;
-  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  margin: 0.35rem 0 0.4rem;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.front-drawer h3 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.front-choice.is-on {
+  background: rgba(226, 196, 204, 0.16);
+}
+
+.front-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.front-preview img {
+  width: 4.5rem;
+  height: 6rem;
+  object-fit: cover;
+}
+
+.front-review section {
+  margin-top: 1.4rem;
+  border-top: 1px solid rgba(226, 196, 204, 0.45);
+  padding-top: 1rem;
+}
+
+.front-review button {
+  margin-top: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
 .front-drawer label {

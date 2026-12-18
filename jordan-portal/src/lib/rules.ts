@@ -19,7 +19,10 @@ export const PRICING = {
   deposit: { mode: "percent", percent: 50 } as DepositRule,
   /** Extra time past a session. Null, and not shown, until a rate is chosen. */
   hourlyOverageCents: null as number | null,
-  weddingsConfirmed: false,
+  /** Names, prices, no bridal party, and the 50/50 split are the offer. */
+  weddingsConfirmed: true,
+  /** Jordan has not written what each package includes. Do not treat the lists as final. */
+  weddingInclusionsConfirmed: false,
   /** No public add-ons. An empty list stays off the weddings page. */
   weddingAddons: [] as readonly string[],
   sessions: [
@@ -61,24 +64,20 @@ export const PRICING = {
       id: "preparation",
       name: "The Wedding Preparation",
       cents: 225_000,
-      forWhom: "For a bride who brings her own stylist on the day.",
+      /** Placeholder only. Not Jordan's Weddings at FLOWE copy. */
       includes: [
-        "Bridal hair plan",
-        "Color",
-        "Shaping",
-        "Extensions",
-        "Treatments",
-        "Brows",
-        "Skincare",
-        "Bridal preview",
+        "A possible reading, not final: the work before the wedding day.",
+        "A possible reading, not final: bridal hair plan, color, shaping, extensions, treatments, brows, skincare, and a preview.",
       ],
     },
     {
       id: "flowe-bride",
       name: "The FLOWE Bride",
       cents: 340_000,
-      forWhom: "One bride. No bridal party. No add-ons.",
-      includes: ["Jordan styling the bride on the wedding day"],
+      /** Placeholder only. The day-of split was not in Jordan's original text. */
+      includes: [
+        "A possible reading, not final: Jordan styling the bride on the wedding day.",
+      ],
     },
   ],
   /** Kept for a credited consult. Not printed on the public menu. */
@@ -157,22 +156,19 @@ export const SESSIONS = PRICING.sessions.map((session) => ({
   depositCents: depositForTotal(session.startingCents),
 }));
 
-const preparation = PRICING.weddings[0];
-
-/** Public wedding options. The FLOWE Bride includes everything in the preparation, plus its own lines. */
+/** Public wedding options. Included-work lines are placeholders until Jordan writes them. */
 export const WEDDING_PACKAGES = PRICING.weddings.map((item) => ({
   id: item.id,
   name: item.name,
   cents: item.cents,
-  forWhom: item.forWhom,
-  includes:
-    item.id === "flowe-bride"
-      ? [...preparation.includes, ...item.includes]
-      : [...item.includes],
+  includes: [...item.includes],
+  inclusionsConfirmed: PRICING.weddingInclusionsConfirmed,
   depositCents: depositForTotal(item.cents),
 }));
 
 export const WEDDINGS_CONFIRMED = PRICING.weddingsConfirmed;
+
+export const WEDDING_INCLUSIONS_CONFIRMED = PRICING.weddingInclusionsConfirmed;
 
 export const WEDDING_ADDONS = PRICING.weddingAddons;
 
@@ -184,6 +180,17 @@ export const HOURLY_OVERAGE_CENTS = PRICING.hourlyOverageCents;
 export function overageCents(extraHours: number): number | null {
   if (HOURLY_OVERAGE_CENTS == null || extraHours <= 0) return null;
   return HOURLY_OVERAGE_CENTS * extraHours;
+}
+
+/** Wedding payment split. Follows the same percent as a studio deposit. */
+export function weddingPaymentVoice(): string {
+  if (PRICING.deposit.mode === "percent" && PRICING.deposit.percent === 50) {
+    return "Half is due at booking. Half is due when the work is finished.";
+  }
+  if (PRICING.deposit.mode === "percent") {
+    return `${PRICING.deposit.percent}% is due at booking. The rest is due when the work is finished.`;
+  }
+  return "A deposit is due at booking. The rest is due when the work is finished.";
 }
 
 /** Spoken deposit line. Follows the percent in PRICING. */

@@ -31,7 +31,14 @@ export const frontCopy = {
   atHome:
     "Color kits for regulars are made to order and picked up on Wednesday. The price is not set.",
   demo: "Demo studio. Fictional clients. No live payments or email.",
-  weddingPending:
-    "These two options are a proposal. Marco has not confirmed them. There are no add-ons.",
+  inquiryTitle: "Request a private appointment",
+  inquirySteps: [
+    "What would you like to change?",
+    "Your hair today",
+    "Let's plan your visit",
+  ],
+  reviewTitle: "Review your request",
+  weddingInclusions:
+    "What each package includes is a placeholder. It is waiting on Jordan's Weddings at FLOWE copy, and it is not final.",
   weddingInquire: "Inquire",
 } as const;

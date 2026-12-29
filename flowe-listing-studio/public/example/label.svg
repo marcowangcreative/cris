@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Example care label">
+  <rect width="600" height="800" fill="#f3eadc"/>
+  <rect x="40" y="40" width="520" height="720" rx="18" fill="#efe4d2" stroke="#d9cbb6"/>
+  <text x="300" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#7a2e22">EXAMPLE PHOTO · LABEL</text>
+  <rect x="120" y="180" width="360" height="420" rx="8" fill="#f7f1e6" stroke="#2b2b2b" stroke-width="3"/>
+  <text x="300" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#1d1d1d">FLOWE SAMPLE</text>
+  <text x="300" y="290" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="22" fill="#1d1d1d">SIZE M</text>
+  <text x="300" y="350" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="20" fill="#1d1d1d">100% COTTON</text>
+  <text x="300" y="390" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="18" fill="#1d1d1d">MADE IN PORTUGAL</text>
+  <text x="300" y="450" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="16" fill="#444">CARE: MACHINE WASH COLD</text>
+  <text x="300" y="490" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="16" fill="#444">RN 000000 · SAMPLE ONLY</text>
+  <text x="300" y="560" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="14" fill="#7a2e22">Fictional label for the demo garment</text>
+  <text x="300" y="740" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="18" fill="#5c5348">Brand, size, and fabric here are seed data</text>
+</svg>

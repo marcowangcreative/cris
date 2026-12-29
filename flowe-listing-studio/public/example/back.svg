@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Example garment back">
+  <rect width="600" height="800" fill="#f3eadc"/>
+  <rect x="40" y="40" width="520" height="720" rx="18" fill="#efe4d2" stroke="#d9cbb6"/>
+  <text x="300" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#7a2e22">EXAMPLE PHOTO · BACK</text>
+  <path d="M210 150c20-28 160-28 180 0l70 40-36 70-34-18v330H210V242l-34 18-36-70 70-40z" fill="#3f5c4a"/>
+  <path d="M248 176c22 16 82 16 104 0" fill="none" stroke="#2c4336" stroke-width="10"/>
+  <path d="M230 250h140" stroke="#355041" stroke-width="6"/>
+  <text x="300" y="740" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="18" fill="#5c5348">Placeholder art for the seeded garment</text>
+</svg>

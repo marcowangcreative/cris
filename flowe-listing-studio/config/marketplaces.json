@@ -1,0 +1,77 @@
+{
+  "note": "Title and description limits, tag rules, and seller fees below are working defaults for the studio. Check them against each platform's current seller docs and listing form before relying on them. Platforms change these without always publishing a help-centre number.",
+  "checkedOn": "2026-12-29",
+  "marketplaces": {
+    "vinted_us": {
+      "id": "vinted_us",
+      "name": "Vinted US",
+      "titleMax": 100,
+      "titleMin": 5,
+      "descriptionMax": 2000,
+      "descriptionMin": 5,
+      "tagsMax": 0,
+      "tagMaxLength": 0,
+      "titleLimitNote": "Vinted consumer help pages publish no title length. The 100-character cap is from Vinted Pro Integrations API docs (title 5-100, description 5-2000). Verify against the current US listing form.",
+      "feeNote": "US seller fee treated as $0. Buyers pay a Vinted fee at checkout. Optional bumps are extra. Verify on Vinted's current US price list.",
+      "fee": {
+        "type": "none"
+      }
+    },
+    "depop": {
+      "id": "depop",
+      "name": "Depop",
+      "titleMax": 80,
+      "titleMin": 1,
+      "descriptionMax": 1000,
+      "descriptionMin": 1,
+      "tagsMax": 5,
+      "tagMaxLength": 24,
+      "hashtagPrefix": true,
+      "titleIsFirstLine": true,
+      "titleLimitNote": "Depop has no separate title field. The first line of the description acts as the title. Depop publishes no character cap; 80 for the first line and 1000 for the description are studio working budgets, not published Depop rules. Hashtag cap of 5 is from Depop's listing help.",
+      "feeNote": "US sellers: no Depop selling fee; payment processing 3.3% + $0.45 on the order total (item + shipping + tax). Studio math uses item price only. Boosted listings extra. Verify on Depop seller fees.",
+      "fee": {
+        "type": "percent_plus_fixed",
+        "percent": 3.3,
+        "fixed": 0.45
+      }
+    },
+    "poshmark": {
+      "id": "poshmark",
+      "name": "Poshmark",
+      "titleMax": 80,
+      "titleMin": 1,
+      "descriptionMax": 1500,
+      "descriptionMin": 1,
+      "tagsMax": 3,
+      "tagMaxLength": 25,
+      "titleLimitNote": "Poshmark help: title 80 characters max; description 1500; up to 3 style tags of 25 characters (bulk upload table). Verify against the current listing form.",
+      "feeNote": "Poshmark US: $2.95 flat under $15; 20% at $15 and above. Verify on poshmark.com/fee_policy. The $15 boundary wording has varied; confirm in the app earnings preview.",
+      "fee": {
+        "type": "poshmark",
+        "flatUnder": 15,
+        "flatFee": 2.95,
+        "percentAtOrAbove": 20
+      }
+    },
+    "ebay": {
+      "id": "ebay",
+      "name": "eBay",
+      "titleMax": 80,
+      "titleMin": 1,
+      "descriptionMax": 4000,
+      "descriptionMin": 1,
+      "tagsMax": 12,
+      "tagMaxLength": 30,
+      "titleLimitNote": "eBay titles are capped at 80 characters. Description max here is a studio budget; eBay allows a much longer description. Item specifics are entered separately on eBay. Verify current rules.",
+      "feeNote": "Most clothing: 13.6% of the total sale (item + shipping + tax) plus $0.30 per order at $10 or less, $0.40 above. Studio math uses item price only and the most-categories rate. Women's bags, athletic shoes, and store subscriptions differ. Verify on eBay selling fees.",
+      "fee": {
+        "type": "ebay",
+        "percent": 13.6,
+        "perOrderOver10": 0.4,
+        "perOrderAtOrUnder10": 0.3,
+        "threshold": 10
+      }
+    }
+  }
+}

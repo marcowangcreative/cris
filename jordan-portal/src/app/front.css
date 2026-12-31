@@ -418,6 +418,16 @@
   padding: 0.7rem 0;
 }
 
+.bridal-handoff {
+  display: inline-block;
+  margin-top: 1.6rem;
+  background: var(--plum);
+  color: var(--rose);
+  padding: 0.8rem 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .bridal button {
   margin-top: 1.6rem;
   border: 0;

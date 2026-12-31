@@ -1,23 +1,18 @@
-import { BridalInquiry } from "@/components/front/bridal-inquiry";
 import { frontCopy } from "@/components/front/copy";
 import { FrontFrame } from "@/components/front/frame";
 import { formatUsd } from "@/lib/format";
 import { publicCopy } from "@/lib/content";
+import { SITE } from "@/lib/site";
 import {
   WEDDING_ADDONS,
-  WEDDING_INCLUSIONS_CONFIRMED,
+  WEDDING_NOTES,
   WEDDING_PACKAGES,
   weddingPaymentVoice,
 } from "@/lib/rules";
 
 export const metadata = { title: "Weddings" };
 
-export default async function WeddingsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
-  const query = await searchParams;
+export default function WeddingsPage() {
   const payment = weddingPaymentVoice();
   return (
     <FrontFrame>
@@ -34,36 +29,30 @@ export default async function WeddingsPage({
             <h2>{item.name}</h2>
             <p>{formatUsd(item.cents)}</p>
             <p>{payment}</p>
-          </section>
-        ))}
-        <section className="bridal-option">
-          <h2>What is included</h2>
-          <p>{frontCopy.weddingInclusions}</p>
-          {WEDDING_INCLUSIONS_CONFIRMED
-            ? null
-            : WEDDING_PACKAGES.map((item) => (
-                <div key={item.id}>
-                  <p>{item.name}</p>
-                  <ul>
-                    {item.includes.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-        </section>
-        {WEDDING_ADDONS.length > 0 ? (
-          <section className="bridal-option">
-            <h2>Add-ons</h2>
             <ul>
-              {WEDDING_ADDONS.map((line) => (
+              {item.includes.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
           </section>
-        ) : null}
-        {query.error ? <p className="front-error">{query.error}</p> : null}
-        <BridalInquiry />
+        ))}
+        <section className="bridal-option">
+          <h2>Add-ons</h2>
+          <ul>
+            {WEDDING_ADDONS.map((item) => (
+              <li key={item.id}>
+                {item.name}, {formatUsd(item.cents)}. {item.note}
+              </li>
+            ))}
+          </ul>
+          <p>{WEDDING_NOTES.extensions}</p>
+          <p>{WEDDING_NOTES.final}</p>
+        </section>
+        <p className="bridal-lead">
+          <a className="bridal-handoff" href={SITE.weddingUrl}>
+            {frontCopy.weddingInquire}
+          </a>
+        </p>
       </article>
     </FrontFrame>
   );

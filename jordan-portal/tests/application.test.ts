@@ -36,15 +36,17 @@ describe("deposit config", () => {
     );
     expect(depositVoice()).toMatch(/half/);
     expect(WEDDINGS_CONFIRMED).toBe(true);
-    expect(WEDDING_INCLUSIONS_CONFIRMED).toBe(false);
+    expect(WEDDING_INCLUSIONS_CONFIRMED).toBe(true);
     expect(weddingPaymentVoice()).toMatch(/Half is due at booking/);
-    expect(WEDDING_ADDONS).toEqual([]);
     expect(WEDDING_PACKAGES.map((item) => item.name)).toEqual([
+      "The Bridal Experience",
       "The Wedding Preparation",
-      "The FLOWE Bride",
+      "The Signature Bride",
     ]);
-    expect(WEDDING_PACKAGES.map((item) => item.cents)).toEqual([225_000, 340_000]);
-    expect(WEDDING_PACKAGES.every((item) => item.inclusionsConfirmed === false)).toBe(true);
+    expect(WEDDING_PACKAGES.map((item) => item.cents)).toEqual([130_000, 225_000, 340_000]);
+    expect(WEDDING_PACKAGES[1]?.includes).toContain("A full color refresh timed for the wedding");
+    expect(WEDDING_PACKAGES[2]?.includes).toContain("Hair and makeup trial");
+    expect(WEDDING_ADDONS.map((item) => item.cents)).toEqual([90_000, 28_500, 17_500]);
     expect(HOURLY_OVERAGE_CENTS).toBeNull();
     expect(minimumDepositCents()).toBe(35_000);
     expect(depositForTotal(110_000)).toBe(55_000);

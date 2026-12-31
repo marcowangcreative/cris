@@ -2,7 +2,7 @@ import { formatUsd } from "@/lib/format";
 import { minimumDepositCents, RULES, WEDDING_PACKAGES, WEDDINGS_CONFIRMED } from "@/lib/rules";
 
 export const WEDDING_INTRO =
-  "Two packages. There is no bridal party price. Half is due at booking and half when the work is finished. An inquiry does not reserve a date, and nothing is due to inquire.";
+  "Three packages. Half is due at booking and half when the work is finished. The inquiry is on the wedding page.";
 
 export const publicCopy = {
   minimum: formatUsd(RULES.transformationMinimumCents),
@@ -21,11 +21,11 @@ export const publicCopy = {
     "Placeholder. What happens when a consultation shows the service is not a fit is an open owner decision.",
   bridalPricing: [
     WEDDING_PACKAGES.map((item) => `${item.name} is ${formatUsd(item.cents)}`).join(". "),
-    "Half is due at booking and half when the work is finished. There is no bridal party price.",
+    "Half is due at booking and half when the work is finished.",
     WEDDINGS_CONFIRMED
-      ? "These two packages are the wedding offer."
+      ? "These three packages are the wedding offer."
       : "These tiers are not confirmed.",
-    "What each package includes is a placeholder until Jordan's Weddings at FLOWE copy.",
+    "Attendants and moms are priced per person. Final quotes depend on party size, timing, and location.",
   ].join(" "),
 };
 

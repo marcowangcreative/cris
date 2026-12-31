@@ -1,7 +1,7 @@
 /**
  * Deposit is this percent of the session Jordan offers.
  * Whether a cancelled deposit is forfeited or transferred is still open.
- * Wedding tiers are proposed and not confirmed. They live here so a change is one edit.
+ * Wedding tiers, add-ons, and the live inquiry URL live here so a change is one edit.
  */
 export type DepositRule =
   | { readonly mode: "percent"; readonly percent: number }
@@ -13,18 +13,40 @@ export type DepositDisposition = "forfeit" | "transfer" | "undecided";
  * Every published and internal rate lives here. Deposits are this percent of
  * the price. Public pages use `SESSIONS` and `WEDDING_PACKAGES` only.
  * `internalHours` and `internalPackLimit` are not shown.
- * One guest a day. Wedding tiers stay proposed until `weddingsConfirmed` is true.
+ * One guest a day. Wedding inquiries are handed to the live page in `SITE.weddingUrl`.
  */
 export const PRICING = {
   deposit: { mode: "percent", percent: 50 } as DepositRule,
   /** Extra time past a session. Null, and not shown, until a rate is chosen. */
   hourlyOverageCents: null as number | null,
-  /** Names, prices, no bridal party, and the 50/50 split are the offer. */
+  /** Names, prices, inclusions, and the 50/50 split are the offer. */
   weddingsConfirmed: true,
-  /** Jordan has not written what each package includes. Do not treat the lists as final. */
-  weddingInclusionsConfirmed: false,
-  /** No public add-ons. An empty list stays off the weddings page. */
-  weddingAddons: [] as readonly string[],
+  weddingInclusionsConfirmed: true,
+  weddingAddons: [
+    {
+      id: "touchups",
+      name: "Full-day touch-ups",
+      cents: 90_000,
+      note: "Up to 6 extra hours, then $175 an hour.",
+    },
+    {
+      id: "attendant-both",
+      name: "Attendants and moms, hair and makeup",
+      cents: 28_500,
+      note: "Per person.",
+    },
+    {
+      id: "attendant-one",
+      name: "Attendants and moms, hair only or makeup only",
+      cents: 17_500,
+      note: "Per person.",
+    },
+  ],
+  weddingNotes: {
+    extensions:
+      "Extensions are custom-quoted at the consultation. The $200 credit is applied to that quote.",
+    final: "Final quotes depend on party size, timing, and location.",
+  },
   sessions: [
     {
       id: "edit",
@@ -61,22 +83,34 @@ export const PRICING = {
   ],
   weddings: [
     {
-      id: "preparation",
-      name: "The Wedding Preparation",
-      cents: 225_000,
-      /** Placeholder only. Not Jordan's Weddings at FLOWE copy. */
+      id: "bridal-experience",
+      name: "The Bridal Experience",
+      cents: 130_000,
       includes: [
-        "A possible reading, not final: the work before the wedding day.",
-        "A possible reading, not final: bridal hair plan, color, shaping, extensions, treatments, brows, skincare, and a preview.",
+        "Hair and makeup trial",
+        "In-salon haircut",
+        "Hair treatment",
+        "Wedding-day hair and makeup",
+        "Bridal skincare prep",
+        "Extension consultation",
+        "$200 credit toward a hair extension install",
       ],
     },
     {
-      id: "flowe-bride",
-      name: "The FLOWE Bride",
+      id: "preparation",
+      name: "The Wedding Preparation",
+      cents: 225_000,
+      includes: ["A full color refresh timed for the wedding"],
+    },
+    {
+      id: "signature",
+      name: "The Signature Bride",
       cents: 340_000,
-      /** Placeholder only. The day-of split was not in Jordan's original text. */
       includes: [
-        "A possible reading, not final: Jordan styling the bride on the wedding day.",
+        "Personal styling",
+        "Outfit curation and shopping",
+        "Up to 2 extra styling visits",
+        "A wedding-day return visit for the second look",
       ],
     },
   ],
@@ -156,12 +190,12 @@ export const SESSIONS = PRICING.sessions.map((session) => ({
   depositCents: depositForTotal(session.startingCents),
 }));
 
-/** Public wedding options. Included-work lines are placeholders until Jordan writes them. */
-export const WEDDING_PACKAGES = PRICING.weddings.map((item) => ({
+/** Public wedding options. Each tier includes the tiers before it. */
+export const WEDDING_PACKAGES = PRICING.weddings.map((item, index) => ({
   id: item.id,
   name: item.name,
   cents: item.cents,
-  includes: [...item.includes],
+  includes: PRICING.weddings.slice(0, index + 1).flatMap((tier) => [...tier.includes]),
   inclusionsConfirmed: PRICING.weddingInclusionsConfirmed,
   depositCents: depositForTotal(item.cents),
 }));
@@ -171,6 +205,8 @@ export const WEDDINGS_CONFIRMED = PRICING.weddingsConfirmed;
 export const WEDDING_INCLUSIONS_CONFIRMED = PRICING.weddingInclusionsConfirmed;
 
 export const WEDDING_ADDONS = PRICING.weddingAddons;
+
+export const WEDDING_NOTES = PRICING.weddingNotes;
 
 export const EXTENSIONS = PRICING.extensions;
 

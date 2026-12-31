@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { logout } from "@/server/actions";
 import { getConfig } from "@/lib/rules";
+import { SITE } from "@/lib/site";
 import { liveSupabaseConfigured } from "@/lib/supabase/server";
 import { LabelFrame } from "./frame";
 
@@ -51,7 +52,7 @@ export function ApothecaryFooter() {
     <footer className="rx-footer">
       <p className="rx-italic">Atelier of hair · Houston</p>
       <p className="rx-jost rx-muted" style={{ marginTop: "0.8rem" }}>
-        America/Chicago · jordanwangco.com
+        America/Chicago · {SITE.canonicalHost}
       </p>
       {demo ? (
         <p className="rx-muted" style={{ marginTop: "0.9rem", fontSize: "1rem" }}>

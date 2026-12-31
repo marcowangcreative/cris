@@ -38,7 +38,5 @@ export const frontCopy = {
     "Let's plan your visit",
   ],
   reviewTitle: "Review your request",
-  weddingInclusions:
-    "What each package includes is a placeholder. It is waiting on Jordan's Weddings at FLOWE copy, and it is not final.",
-  weddingInquire: "Inquire",
+  weddingInquire: "Inquire on jordanwang.co",
 } as const;

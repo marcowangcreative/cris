@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 import { logout } from "@/server/actions";
 
 const link =
@@ -99,7 +100,7 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-[#e5e7eb] px-4 py-10 md:px-6">
       <p className="text-[12px] uppercase tracking-[0.22em]">Jordan Wang</p>
       <p className="mt-3 text-[12px] uppercase tracking-[0.05em] text-[#6a6a6a]">
-        Houston · America/Chicago · jordanwangco.com
+        Houston · America/Chicago · {SITE.canonicalHost}
       </p>
       <p className="mt-3 text-[12px] uppercase tracking-[0.05em] text-[#6a6a6a]">
         <Link href="/apothecary">Apothecary</Link>

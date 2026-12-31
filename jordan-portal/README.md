@@ -1,15 +1,11 @@
 # Jordan Wang studio portal
 
-Demo portal for a Houston studio (planned domain jordanwangco.com, timezone America/Chicago). It is a public-repo MVP: fictional people only, no live payments, no real calendars, and no email.
+Demo portal for a Houston studio (timezone America/Chicago). The canonical domain is moving to jordanwang.co. The earlier planned domain, jordanwangco.com, stays in `src/lib/site.ts` as `SITE.previousHost`. It is a public-repo MVP: fictional people only, no live payments, no real calendars, and no email.
 
 Two journeys:
 
 - **One guest a day.** Four sessions start at **$700** (The Edit, and subtle density work is included), **$1,400**, **$2,300**, and **$3,400**. The public page does not show hours or pack limits. The deposit is 50% of the session Jordan offers. There is no consultation fee and no budget question on the application. Every rate, tier, and the deposit percent live in `src/lib/rules.ts` (`PRICING`). New clients apply at `/book`. There is no public calendar. The client path is this app plus Stripe. Google Calendar is for display and busy time only. Boulevard is not the client booking path.
-- **Weddings** are a separate page at `/weddings`. The offer is only two packages: The Wedding Preparation at **$2,250** and The FLOWE Bride at **$3,400**. There is no bridal party tier and no bridal party price. Half is due at booking and half when the work is finished. An inquiry does not reserve a date, and nothing is due to inquire.
-
-### Pending: what the wedding packages include
-
-The two names, the two prices, the lack of a bridal party price, and the half-at-booking split are the offer. Jordan has not written what each package includes. The preparation-versus-wedding-day split was an interpretation, not her copy, and Marco did not confirm it. The page labels that list as a placeholder until her Weddings at FLOWE copy. Set `weddingInclusionsConfirmed` in `PRICING` when that copy is final.
+- **Weddings** are summarized at `/weddings`. The offer is three packages: The Bridal Experience at **$1,300**, The Wedding Preparation at **$2,250**, and The Signature Bride at **$3,400**. Add-ons are full-day touch-ups at **$900** for up to 6 extra hours, then **$175** an hour, and attendants or moms at **$285** for hair and makeup or **$175** for hair only or makeup only. Half is due at booking and half when the work is finished. Extensions are custom-quoted, with the $200 credit applied. The inquiry itself lives on the live page at https://jordanwang.co/weddings. This portal links there and does not keep a second wedding form. Tiers and add-ons are in `PRICING` in `src/lib/rules.ts`.
 
 Boulevard stays the system of record for retail SKUs and the final checkout. This portal plans the work: intake, uploads, proposals, and the studio desk.
 

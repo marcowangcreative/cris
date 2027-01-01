@@ -62,7 +62,7 @@ export function parseBridalInquiry(
     party: "bride_only",
     brideCount: "",
     partyCount: "",
-    fullJourney: choice.id === "signature" ? "yes" : "no",
+    fullJourney: choice.id === "flowe-bride" ? "yes" : "no",
     otherEvents: [choice.name, parsed.data.note].filter(Boolean).join(". "),
     travel: "",
     investmentRange: "",

@@ -25,7 +25,7 @@ export const publicCopy = {
     WEDDINGS_CONFIRMED
       ? "These three packages are the wedding offer."
       : "These tiers are not confirmed.",
-    "Attendants and moms are priced per person. Final quotes depend on party size, timing, and location.",
+    "Attendants and mothers are priced per person. Final quotes depend on party size, timing, and location.",
   ].join(" "),
 };
 

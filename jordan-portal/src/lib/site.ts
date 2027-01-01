@@ -1,9 +1,8 @@
 /**
- * Public hosts. The canonical domain is moving to jordanwang.co.
- * jordanwangco.com stays here as the earlier planned domain.
+ * Public hosts. jordanwang.co currently redirects to the live wedding page.
+ * Do not link to jordanwangco.com.
  */
 export const SITE = {
   canonicalHost: "jordanwang.co",
-  previousHost: "jordanwangco.com",
-  weddingUrl: "https://jordanwang.co/weddings",
+  weddingUrl: "https://www.jordanwang.co/weddings",
 } as const;

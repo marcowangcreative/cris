@@ -345,6 +345,10 @@
   padding: 4rem 8vw 6rem;
 }
 
+.bridal-mark {
+  letter-spacing: 0.14em;
+}
+
 .bridal-nav {
   display: flex;
   flex-wrap: wrap;

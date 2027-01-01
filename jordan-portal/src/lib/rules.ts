@@ -25,19 +25,19 @@ export const PRICING = {
   weddingAddons: [
     {
       id: "touchups",
-      name: "Full-day touch-ups",
+      name: "Full-day extra attendance",
       cents: 90_000,
-      note: "Up to 6 extra hours, then $175 an hour.",
+      note: "Up to 6 more hours, then $175 an hour.",
     },
     {
       id: "attendant-both",
-      name: "Attendants and moms, hair and makeup",
+      name: "Attendants and mothers, hair and makeup",
       cents: 28_500,
       note: "Per person.",
     },
     {
       id: "attendant-one",
-      name: "Attendants and moms, hair only or makeup only",
+      name: "Attendants and mothers, hair only or makeup only",
       cents: 17_500,
       note: "Per person.",
     },
@@ -103,8 +103,8 @@ export const PRICING = {
       includes: ["A full color refresh timed for the wedding"],
     },
     {
-      id: "signature",
-      name: "The Signature Bride",
+      id: "flowe-bride",
+      name: "The FLOWE Bride",
       cents: 340_000,
       includes: [
         "Personal styling",

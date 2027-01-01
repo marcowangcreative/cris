@@ -41,7 +41,7 @@ describe("deposit config", () => {
     expect(WEDDING_PACKAGES.map((item) => item.name)).toEqual([
       "The Bridal Experience",
       "The Wedding Preparation",
-      "The Signature Bride",
+      "The FLOWE Bride",
     ]);
     expect(WEDDING_PACKAGES.map((item) => item.cents)).toEqual([130_000, 225_000, 340_000]);
     expect(WEDDING_PACKAGES[1]?.includes).toContain("A full color refresh timed for the wedding");

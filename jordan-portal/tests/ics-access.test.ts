@@ -64,7 +64,7 @@ describe("public copy", () => {
     expect(source).not.toMatch(/2,?400|3,?600/);
     expect(source).toContain(publicCopy.weddingIntro);
     expect(source).toContain("The Wedding Preparation");
-    expect(source).toContain("The Signature Bride");
+    expect(source).toContain("The FLOWE Bride");
     expect(source).toContain("The Bridal Experience");
     expect(source.toLowerCase()).not.toContain("bridal party price list");
   });

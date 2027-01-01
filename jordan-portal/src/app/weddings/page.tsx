@@ -16,9 +16,9 @@ export default function WeddingsPage() {
   const payment = weddingPaymentVoice();
   return (
     <FrontFrame>
-      <article className="bridal">
+      <article className="bridal" id="top">
         <nav className="bridal-nav" aria-label="Studio">
-          <a href="/">Jordan Wang</a>
+          <span className="bridal-mark">JORDAN WANG</span>
           <a href="/#rates">Sessions</a>
           <a href="/book">Book</a>
         </nav>
@@ -52,6 +52,9 @@ export default function WeddingsPage() {
           <a className="bridal-handoff" href={SITE.weddingUrl}>
             {frontCopy.weddingInquire}
           </a>
+        </p>
+        <p className="bridal-lead">
+          <a href="#top">Home</a>
         </p>
       </article>
     </FrontFrame>
